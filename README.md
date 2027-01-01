@@ -20,10 +20,12 @@ Vite zeigt die lokale Adresse an, standardmäßig `http://localhost:5173`. Für 
 ## Einmal am Segelboot ausprobieren
 
 1. **Nachzeichnen → Segelboot**. Am grünen Punkt mit Erdbeere beginnen, ein Stück nachfahren und abheben. **Glitzer → Silber** wählen und ab dem neuen Startpunkt weiterfahren. Bei Bedarf ergänzt **Helfen** den Rest der aktuellen Linie. **Weiter** führt direkt zum Ausmalen.
-2. **Türkis** und danach **Glitzer → Gold** wählen und zwei Striche im gleichen Segel malen. Über die Kante ziehen: Nur das Segel, in dem der Strich begonnen hat, bekommt Farbe. Für Farbeimer, Radierer und Strichgrößen die Werkzeugleiste aufklappen.
+2. Oben rechts die **Farbpalette** öffnen, **Türkis** und danach **Glitzer → Gold** wählen und zwei Striche im gleichen Segel malen. Über die Kante ziehen: Nur das Segel, in dem der Strich begonnen hat, bekommt Farbe. Im Popover **Werkzeuge** stehen Farbeimer, Radierer, Strichgrößen und der Verlauf.
 3. **Fertig** zeigt das schaukelnde Boot. **Weitermalen** führt zurück. Der Lautsprecher schaltet den Ton dauerhaft stumm. „Bewegung reduzieren“ im Betriebssystem zeigt stattdessen ein Standbild.
 4. Im Produktionsbuild warten, bis **Offline bereit** erscheint. Netzwerk abschalten, die App schließen und denselben Link oder die installierte App wieder öffnen. Das Bild liegt unter **Weitermalen** und in **Meine Bilder**.
-5. Für PNG oder Löschen **Eltern** zwei Sekunden halten; per Tastatur fokussieren und Eingabe drücken. **PNG** öffnet eine Vorschau mit Download. Löschen zeigt das zu löschende Bild und verlangt eine Bestätigung.
+5. Für PNG oder Löschen **Eltern** zwei Sekunden halten (im Editor unter **Werkzeuge**); per Tastatur fokussieren und Eingabe drücken. **PNG** öffnet eine Vorschau mit Download. Löschen zeigt das zu löschende Bild und verlangt eine Bestätigung.
+
+Mit **Farbpalette → Regenbogen** wechselt der Farbton mit der Länge eines Strichs. **Werkzeuge → Tapeten** füllt die Hintergrundebene mit einem Muster; das Motiv und deine Striche bleiben davor. Tapeten und Regenbogenstriche bleiben beim Wiederöffnen und im PNG erhalten. Die kurzen Malfunken sind eine Vorschau beim Malen: Sie werden nicht gespeichert und entfallen bei reduzierter Bewegung.
 
 Die Bilder bleiben im Browserprofil auf diesem Gerät. Ein PNG ist eine Sicherung des fertigen Bildes, kein wieder importierbarer Malverlauf. Gelöschte Browserdaten oder ein anderer Browser, Host oder App-Unterpfad haben keinen Zugriff auf die bisherigen Bilder.
 

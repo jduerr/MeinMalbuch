@@ -2,8 +2,9 @@ import { useLayoutEffect, useRef } from 'react';
 import { bufferSize, fit, inView, toDrawing } from '../engine/coordinates';
 import { isTracing, traceState, type Action, type Drawing, type Stroke, type Trace } from '../engine/document';
 import { selectedInk } from '../engine/palette';
-import { channelStroke, geometry, pickRegion, type StrokeCursor, type TracePath } from '../engine/paths';
+import { channelStroke, geometry, inside, pickRegion, type StrokeCursor, type TracePath } from '../engine/paths';
 import { Surface } from '../engine/render';
+import { Sparks } from '../engine/sparks';
 import { advanceTrace, canStart, type TraceCursor } from '../engine/tracing';
 import type { Point } from '../templates/types';
 
@@ -13,6 +14,7 @@ type Props = {
   announce: (message: string) => void;
   hint: number;
   diagnose?: boolean;
+  paused?: boolean;
 };
 type Gesture = {
   id: number;
@@ -24,11 +26,12 @@ type Gesture = {
 export function DrawingCanvas(props: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
-  const controller = useRef<{ redraw: () => void; hint: (immediate?: boolean) => void }>(null);
+  const controller = useRef<{ redraw: () => void; hint: (immediate?: boolean) => void; suspend: () => void }>(null);
   const actions = props.drawing.actions;
   const cursor = props.drawing.cursor;
   useLayoutEffect(() => {
     latest.current = props;
+    if (props.paused) controller.current?.suspend();
     controller.current?.redraw();
   });
   useLayoutEffect(() => {
@@ -40,6 +43,7 @@ export function DrawingCanvas(props: Props) {
   useLayoutEffect(() => {
     const canvas = ref.current!;
     const surface = new Surface(canvas);
+    const sparks = new Sparks();
     let gesture: Gesture | undefined;
     let frame = 0;
     let hintStart = -Infinity;
@@ -50,15 +54,16 @@ export function DrawingCanvas(props: Props) {
 
     function render(now: number) {
       frame = 0;
-      const { drawing, diagnose } = latest.current;
+      const { drawing, diagnose, paused } = latest.current;
       const age = now - hintStart;
-      const hasHint = !reduced.matches && !gesture && age >= 0 && age < 740 && isTracing(drawing);
+      const hasHint = !paused && !reduced.matches && !gesture && age >= 0 && age < 740 && isTracing(drawing);
       surface.render(drawing, gesture?.action, {
         diagnose,
         highlight: now < selectedUntil ? selected : null,
         hint: hasHint ? age / 740 : undefined,
       });
-      if (hasHint) redraw();
+      const hasSparks = !reduced.matches && sparks.draw(canvas.getContext('2d')!, drawing, now);
+      if (hasHint || hasSparks) redraw();
     }
     function redraw() {
       if (!frame) frame = requestAnimationFrame(render);
@@ -70,12 +75,13 @@ export function DrawingCanvas(props: Props) {
         redraw();
       }, immediate ? 0 : 1800);
     }
-    controller.current = { redraw, hint };
+    controller.current = { redraw, hint, suspend: () => { sparks.clear(); finish(); } };
     function finish(event?: PointerEvent, save = false) {
       if (!gesture || (event && gesture.id !== event.pointerId)) return;
       const { action, id } = gesture;
       gesture = undefined;
       selected = null;
+      if (!save) sparks.clear();
       if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
       if (save && action) {
         if (action.kind !== 'trace' || action.to > action.from + 1e-5) {
@@ -92,6 +98,7 @@ export function DrawingCanvas(props: Props) {
       const [width, height] = bufferSize(rect.width, rect.height, devicePixelRatio || 1);
       if (canvas.width !== width || canvas.height !== height) {
         finish();
+        sparks.clear();
         canvas.width = width;
         canvas.height = height;
       }
@@ -106,13 +113,15 @@ export function DrawingCanvas(props: Props) {
       };
     }
     function down(event: PointerEvent) {
-      if (gesture || event.button !== 0) return;
+      if (latest.current.paused || gesture || event.button !== 0) return;
       event.preventDefault();
       canvas.setPointerCapture(event.pointerId);
       gesture = { id: event.pointerId };
+      sparks.begin();
       const { drawing } = latest.current;
       const { point, scale } = pointOf(event);
       const ink = selectedInk(drawing.settings);
+      const unit = Math.max(drawing.viewBox[2], drawing.viewBox[3]) / 640;
       const trace = traceState(drawing);
       selected = null;
       if (drawing.template && isTracing(drawing, trace)) {
@@ -141,20 +150,33 @@ export function DrawingCanvas(props: Props) {
           gesture.action = action;
           gesture.stroke = { action, cursor: { previous: point, tail: line } };
         }
+        if (!reduced.matches && tool !== 'eraser') sparks.emit(point, hit, ink, unit);
       }
       redraw();
     }
     function move(event: PointerEvent) {
       if (!gesture || event.pointerId !== gesture.id) return;
       const { drawing } = latest.current;
+      const unit = Math.max(drawing.viewBox[2], drawing.viewBox[3]) / 640;
       const samples = event.getCoalescedEvents?.();
       for (const sample of samples?.length ? samples : [event]) {
         const { point, scale } = pointOf(sample);
         const { stroke, trace } = gesture;
-        if (stroke) channelStroke(drawing.template, stroke.action.region, stroke.action.lines, stroke.cursor, point, drawing.viewBox);
+        if (stroke) {
+          channelStroke(drawing.template, stroke.action.region, stroke.action.lines, stroke.cursor, point, drawing.viewBox);
+          if (!reduced.matches && stroke.action.kind === 'stroke' && inView(point, drawing.viewBox)) {
+            const id = stroke.action.region;
+            const shape = drawing.template && id ? geometry(drawing.template).regions.get(id) : undefined;
+            if (!shape || inside(shape, point)) sparks.emit(point, id, stroke.action.ink, unit);
+          }
+        }
         if (trace) {
+          const previous = trace.action.to;
           advanceTrace(trace.path, trace.cursor, point, scale);
           trace.action.to = trace.cursor.progress;
+          if (!reduced.matches && trace.action.to > previous) {
+            sparks.emit(trace.path.pointAt(trace.action.to), null, trace.action.ink, unit);
+          }
         }
       }
       redraw();
@@ -164,12 +186,21 @@ export function DrawingCanvas(props: Props) {
       finish(event, true);
     }
     function cancel(event: PointerEvent) { finish(event); }
-    function background() { if (document.hidden) finish(); }
+    function background() {
+      if (!document.hidden) return;
+      sparks.clear();
+      finish();
+    }
+    function motion() {
+      sparks.clear();
+      redraw();
+    }
     function resolution() { resize(); }
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     window.addEventListener('resize', resolution);
     document.addEventListener('visibilitychange', background);
+    reduced.addEventListener('change', motion);
     canvas.addEventListener('pointerdown', down);
     canvas.addEventListener('pointermove', move);
     canvas.addEventListener('pointerup', up);
@@ -184,6 +215,7 @@ export function DrawingCanvas(props: Props) {
       clearTimeout(hintTimer);
       window.removeEventListener('resize', resolution);
       document.removeEventListener('visibilitychange', background);
+      reduced.removeEventListener('change', motion);
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerup', up);

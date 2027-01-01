@@ -82,7 +82,32 @@ export const boatPaths = [
   'M80 340 L560 340 Q520 420 450 420 L190 420 Q120 420 80 340 Z',
 ];
 
+export async function tools(page: Page) {
+  const dialog = page.getByRole('dialog', { name: 'Werkzeuge', exact: true });
+  if (!await dialog.isVisible()) await page.getByRole('button', { name: 'Werkzeuge öffnen' }).click();
+  return dialog;
+}
+
+export async function useTool(page: Page, name: string, count = 1) {
+  const dialog = await tools(page);
+  for (let i = 0; i < count; i++) await dialog.getByRole('button', { name, exact: true }).click();
+  if (await dialog.isVisible()) await dialog.getByRole('button', { name: 'Schließen' }).click();
+}
+
+export async function colorPanel(page: Page, material?: 'Farben' | 'Glitzer') {
+  await page.getByRole('button', { name: 'Farbpalette öffnen' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Farbpalette' });
+  if (material) await dialog.getByRole('button', { name: material, exact: true }).click();
+  return dialog;
+}
+
+export async function chooseColor(page: Page, name: string, material?: 'Farben' | 'Glitzer') {
+  const dialog = await colorPanel(page, material);
+  await dialog.getByRole('button', { name, exact: name !== 'Regenbogen' }).click();
+}
+
 export async function parents(page: Page) {
+  if (await page.getByRole('button', { name: 'Werkzeuge öffnen' }).isVisible()) await tools(page);
   const button = page.getByRole('button', { name: 'Elternbereich öffnen' });
   await button.focus();
   await button.press('Enter');

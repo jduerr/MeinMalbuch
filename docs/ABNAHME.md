@@ -20,6 +20,10 @@
 
 Der Assistent `templates:init` wurde mit der Birne auf korrekte Pfadauswahl und Schutz existierender Metadaten geprüft. Im laufenden Vorlagenstudio wurde die Birne durch Hinzufügen des Dateipaars sichtbar, nach Entfernung eines Partners ausgeblendet und die unvollständige Vorlage diagnostiziert.
 
+## Erweiterung: Popover, Regenbogen und Tapeten
+
+Im erweiterten Stand bestanden **43 Browserläufe** in Chromium, Firefox und WebKit, darunter vier neue Abläufe je Browser. Bei 360 × 800 CSS-Pixeln war die Zeichenfläche 342 × 728 Pixel groß und blieb beim Öffnen beider Dialoge unverändert. Escape gibt den Fokus an den auslösenden Button zurück. Regenbogenfarbe wurde mit Pixelproben nach Undo/Redo, Neustart und PNG geprüft. Tapeten blieben hinter dem Motiv, überstanden Neustart und PNG und ließen sich im Offline-Test auftragen. Die Malfunken verschwanden bei aktivierter Bewegungsreduktion und änderten das gespeicherte Bild nicht. Der Update-Test läuft weiterhin nur in Chromium.
+
 ## Emulierter 30-Sekunden-Maltest
 
 - Linux-Desktop, Ubuntu 26.04, Intel Core i9-14900K, Chromium 148.0.7778.96 (Playwright headless), emuliert 1024 × 768 CSS-Pixel bei DPR 2.

@@ -1,8 +1,10 @@
 import type { Point, Shape, ViewBox } from '../templates/types';
 import { fit } from './coordinates';
-import { isTracing, traceState, type Action, type Drawing, type Stroke, type Trace } from './document';
+import { currentWallpaper, isTracing, traceState, type Action, type Drawing, type Stroke, type Trace } from './document';
 import { inkStyle } from './glitter';
 import { geometry, type TracePath } from './paths';
+import { rainbowFill, rainbowStroke } from './rainbow';
+import { drawWallpaper } from './wallpapers';
 
 const isPaint = (action: Action) => action.kind === 'fill' || action.kind === 'stroke' || action.kind === 'erase';
 type ShapeFilter = (shape?: Shape) => boolean;
@@ -66,8 +68,10 @@ export function applyPaint(ctx: CanvasRenderingContext2D, drawing: Drawing, acti
   }
   if (action.kind === 'fill') {
     ctx.clearRect(...viewBox);
-    ctx.fillStyle = inkStyle(ctx, action.ink, viewBox);
+    ctx.fillStyle = action.ink.material === 'rainbow' ? rainbowFill(ctx, viewBox) : inkStyle(ctx, action.ink, viewBox);
     ctx.fillRect(...viewBox);
+  } else if (action.kind === 'stroke' && action.ink.material === 'rainbow') {
+    rainbowStroke(ctx, action.lines, action.width, viewBox);
   } else {
     const { path, dots } = strokePath(action.lines, action.width);
     if (action.kind === 'erase') ctx.globalCompositeOperation = 'destination-out';
@@ -81,22 +85,32 @@ export function applyPaint(ctx: CanvasRenderingContext2D, drawing: Drawing, acti
   ctx.restore();
 }
 
+function tracePoints(path: TracePath, from: number, to: number) {
+  const points = [path.pointAt(from)];
+  for (let i = Math.floor(from * (path.points.length - 1)) + 1; i < to * (path.points.length - 1); i++) {
+    points.push(path.points[i]);
+  }
+  points.push(path.pointAt(to));
+  return points;
+}
+
 function traceLine(path: TracePath, from: number, to: number) {
   const line = new Path2D();
-  const first = path.pointAt(from);
-  const last = path.pointAt(to);
+  const [first, ...rest] = tracePoints(path, from, to);
   line.moveTo(first.x, first.y);
-  for (let i = Math.floor(from * (path.points.length - 1)) + 1; i < to * (path.points.length - 1); i++) {
-    line.lineTo(path.points[i].x, path.points[i].y);
-  }
-  line.lineTo(last.x, last.y);
+  for (const point of rest) line.lineTo(point.x, point.y);
   return line;
 }
 
 function drawTrace(ctx: CanvasRenderingContext2D, drawing: Drawing, action: Trace, path: TracePath) {
   if (action.kind === 'skip' || action.to <= action.from) return;
+  const width = Math.max(drawing.viewBox[2], drawing.viewBox[3]) / 60;
+  if (action.ink.material === 'rainbow') {
+    rainbowStroke(ctx, [tracePoints(path, action.from, action.to)], width, drawing.viewBox);
+    return;
+  }
   ctx.strokeStyle = inkStyle(ctx, action.ink, drawing.viewBox);
-  ctx.lineWidth = Math.max(drawing.viewBox[2], drawing.viewBox[3]) / 60;
+  ctx.lineWidth = width;
   ctx.lineCap = ctx.lineJoin = 'round';
   ctx.stroke(traceLine(path, action.from, action.to));
 }
@@ -107,7 +121,11 @@ function renderLayers(ctx: CanvasRenderingContext2D, drawing: Drawing, plane: HT
   active?: Action, guides?: Guides, filter: ShapeFilter = () => true, white = true) {
   clear(ctx);
   applyMatrix(ctx, drawing.viewBox);
-  if (white) paper(ctx, drawing.viewBox);
+  const wallpaper = currentWallpaper(drawing);
+  if (white) {
+    paper(ctx, drawing.viewBox);
+    if (wallpaper) drawWallpaper(ctx, drawing.viewBox, wallpaper);
+  }
   const { template } = drawing;
   const art = template ? geometry(template) : null;
   const state = traceState(drawing);
@@ -116,8 +134,8 @@ function renderLayers(ctx: CanvasRenderingContext2D, drawing: Drawing, plane: HT
   const relevant = art?.paths.filter(filter) ?? [];
   for (const shape of relevant) {
     if (!art?.regions.has(shape.id)) continue;
-    if (shape.fill !== 'none') {
-      ctx.fillStyle = shape.fill;
+    if (shape.fill !== 'none' || wallpaper) {
+      ctx.fillStyle = shape.fill === 'none' ? '#FFFFFF' : shape.fill;
       ctx.fill(shape.path, shape.fillRule);
     }
   }
@@ -286,19 +304,37 @@ export class Surface {
   }
 }
 
-export function renderImage(drawing: Drawing, length = 2048) {
+function renderStill(drawing: Drawing, length: number) {
   const [, , w, h] = drawing.viewBox;
   const scale = length / Math.max(w, h);
-  const image = context(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)));
-  const surface = new Surface(image.canvas);
-  surface.render(drawing);
-  return image.canvas;
+  const width = Math.max(1, Math.round(w * scale));
+  const height = Math.max(1, Math.round(h * scale));
+  const image = context(width, height);
+  const plane = context(width, height);
+  applyMatrix(plane, drawing.viewBox);
+  for (let i = 0; i < drawing.cursor; i++) applyPaint(plane, drawing, drawing.actions[i]);
+  renderLayers(image, drawing, plane.canvas);
+  return { image, plane };
 }
 
-export function png(drawing: Drawing, length?: number) {
-  return new Promise<Blob>((resolve, reject) => {
-    renderImage(drawing, length).toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG konnte nicht erstellt werden.')), 'image/png');
-  });
+export function renderImage(drawing: Drawing, length = 2048) {
+  return renderStill(drawing, length).image.canvas;
+}
+
+export async function png(drawing: Drawing, length = 2048) {
+  const { image, plane } = renderStill(drawing, length);
+  const canvas = image.canvas;
+  try {
+    // Flush deferred drawing before asking the browser to encode the image.
+    const center = image.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1);
+    if (!center.data[3]) throw new Error('Das PNG hatte keine deckende Zeichenfläche.');
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG konnte nicht erstellt werden.')), 'image/png');
+    });
+  } finally {
+    // Keep both sources alive through encoding, then release their backing stores.
+    for (const buffer of [canvas, plane.canvas]) buffer.width = buffer.height = 1;
+  }
 }
 
 export function celebrationFrames(canvas: HTMLCanvasElement, drawing: Drawing) {
@@ -324,10 +360,17 @@ export function celebrationFrames(canvas: HTMLCanvasElement, drawing: Drawing) {
   const back = part(fixed);
   const front = part(moving);
   const { scale, tx, ty } = fit(drawing.viewBox, width, height);
+  const wallpaper = currentWallpaper(drawing);
   return (progress: number) => {
     clear(ctx);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
+    if (wallpaper) {
+      ctx.save();
+      applyMatrix(ctx, drawing.viewBox);
+      drawWallpaper(ctx, drawing.viewBox, wallpaper);
+      ctx.restore();
+    }
     ctx.drawImage(back, 0, 0);
     const motion = Math.sin(progress * Math.PI * 4) * Math.sin(progress * Math.PI);
     ctx.save();

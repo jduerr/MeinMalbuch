@@ -3,15 +3,17 @@ import type { Point, Template, ViewBox } from '../templates/types';
 export type Mode = 'paint' | 'trace' | 'free';
 export type Tool = 'brush' | 'pen' | 'fill' | 'eraser';
 export type Material = 'plain' | 'glitter';
-export type Ink = { color: string; material: Material; seed: number };
+export type Ink = { color: string; material: Material | 'rainbow'; seed: number };
+export type WallpaperId = 'ballons' | 'meer' | 'werkstatt' | 'garten' | 'wald' | 'sterne';
 export type Settings = {
-  tool: Tool; size: 0 | 1 | 2; material: Material; plain: number; glitter: number; page: number;
+  tool: Tool; size: 0 | 1 | 2; material: Material; plain: number; glitter: number; rainbow?: boolean;
 };
-export const initialSettings: Settings = { tool: 'brush', size: 1, material: 'plain', plain: 0, glitter: 0, page: 0 };
+export const initialSettings: Settings = { tool: 'brush', size: 1, material: 'plain', plain: 0, glitter: 0 };
 export type Stroke = { kind: 'stroke' | 'erase'; region: string | null; width: number; lines: Point[][]; ink: Ink };
 export type Fill = { kind: 'fill'; region: string | null; ink: Ink };
 export type Trace = { kind: 'trace' | 'help' | 'skip'; step: number; path: string; from: number; to: number; ink: Ink };
-export type Action = Stroke | Fill | Trace;
+export type Wallpaper = { kind: 'wallpaper'; pattern: WallpaperId | null };
+export type Action = Stroke | Fill | Trace | Wallpaper;
 export type TraceState = { step: number; progress: number; skipped?: boolean };
 export type SavedTrace = TraceState & { checkpointVersion: 1; cursor: number };
 export type Drawing = {
@@ -45,6 +47,14 @@ export function traceState(drawing: Drawing): TraceState {
 
 export function isTracing(drawing: Drawing, state = traceState(drawing)) {
   return drawing.startMode === 'trace' && !state.skipped && state.step < (drawing.template?.tracing?.length ?? 0);
+}
+
+export function currentWallpaper(drawing: Drawing) {
+  for (let n = drawing.cursor - 1; n >= 0; n--) {
+    const action = drawing.actions[n];
+    if (action.kind === 'wallpaper') return action.pattern;
+  }
+  return null;
 }
 
 function checkpoint(drawing: Drawing, state: TraceState): Drawing {

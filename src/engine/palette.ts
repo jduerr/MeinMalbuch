@@ -18,5 +18,6 @@ export function paletteInk(material: Material, index: number): Ink {
 }
 
 export function selectedInk(settings: Settings) {
+  if (settings.rainbow) return { material: 'rainbow', color: '#f14b71', seed: 0 } as const;
   return paletteInk(settings.material, settings[settings.material]);
 }

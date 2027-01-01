@@ -1,16 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { boatPaths, canvasImage, openMotif, pagePosition, parents, pixel, saved, stroke, tracePath } from './helpers';
+import { boatPaths, canvasImage, chooseColor, colorPanel, openMotif, pagePosition, parents, pixel, saved, stroke, tools, tracePath, useTool } from './helpers';
 
 test('A-03: Türkis, Pink und Gold bleiben beim Radieren/Füllen und Undo erhalten', async ({ page }) => {
   await page.goto('/');
   await openMotif(page, 'Ausmalen');
-  await page.getByRole('button', { name: 'Türkis', exact: true }).click();
+  await chooseColor(page, 'Türkis');
   await stroke(page, [{ x: 236, y: 180 }, { x: 236, y: 290 }]);
-  await page.getByRole('button', { name: 'Zweite Farbseite' }).click();
-  await page.getByRole('button', { name: 'Pink', exact: true }).click();
+  await chooseColor(page, 'Pink');
   await stroke(page, [{ x: 194, y: 217 }, { x: 194, y: 290 }]);
-  await page.getByRole('button', { name: 'Glitzer', exact: true }).click();
-  await page.getByRole('button', { name: 'Gold', exact: true }).click();
+  await chooseColor(page, 'Gold', 'Glitzer');
   await stroke(page, [{ x: 148, y: 270 }, { x: 148, y: 294 }]);
   await expect(page.getByRole('status', { name: '' }).filter({ hasText: 'Gespeichert' })).toBeVisible();
   const colorful = await canvasImage(page);
@@ -18,23 +16,17 @@ test('A-03: Türkis, Pink und Gold bleiben beim Radieren/Füllen und Undo erhalt
   expect(await pixel(page, { x: 194, y: 260 })).toEqual([245, 75, 154, 255]);
   expect(await pixel(page, { x: 148, y: 282 })).not.toEqual([255, 255, 255, 255]);
   expect(await pixel(page, { x: 390, y: 250 })).toEqual([255, 255, 255, 255]);
-  await page.getByRole('button', { name: 'Weitere Werkzeuge' }).click();
-  await page.getByRole('button', { name: 'Radierer', exact: true }).click();
-  await page.getByRole('button', { name: 'Werkzeuge einklappen' }).click();
+  await useTool(page, 'Radierer');
   await stroke(page, [{ x: 236, y: 210 }]);
   expect(await canvasImage(page)).not.toBe(colorful);
-  await page.getByRole('button', { name: 'Weitere Werkzeuge' }).click();
-  await page.getByRole('button', { name: 'Farbeimer', exact: true }).click();
-  await page.getByRole('button', { name: 'Werkzeuge einklappen' }).click();
+  await useTool(page, 'Farbeimer');
   await stroke(page, [{ x: 200, y: 250 }]);
   const filled = await canvasImage(page);
-  await page.getByRole('button', { name: 'Rückgängig' }).click();
-  await page.getByRole('button', { name: 'Rückgängig' }).click();
+  await useTool(page, 'Rückgängig', 2);
   expect(await canvasImage(page)).toBe(colorful);
-  await page.getByRole('button', { name: 'Wiederholen' }).click();
-  await page.getByRole('button', { name: 'Wiederholen' }).click();
+  await useTool(page, 'Wiederholen', 2);
   expect(await canvasImage(page)).toBe(filled);
-  await page.getByRole('button', { name: 'Weitere Werkzeuge' }).click();
+  await tools(page);
   await page.getByRole('button', { name: 'Fläche füllen', exact: true }).press('Enter');
   await page.getByRole('button', { name: 'Großes Segel', exact: true }).press('Enter');
   await expect.poll(async () => (await saved(page))[0].actions.at(-1)).toMatchObject({ kind: 'fill', region: 'segel-rechts' });
@@ -51,8 +43,7 @@ test('A-04/A-05: Rot und Silber auf einer Kontur; drei Schritte, Hilfe und Modus
   const partial = (await saved(page))[0].trace!.progress;
   expect(partial).toBeGreaterThan(0.38);
   expect(partial).toBeLessThan(0.54);
-  await page.getByRole('button', { name: 'Glitzer', exact: true }).click();
-  await page.getByRole('button', { name: 'Silber', exact: true }).click();
+  await chooseColor(page, 'Silber', 'Glitzer');
   await stroke(page, [{ x: 400, y: 260 }, { x: 508, y: 300 }]);
   expect((await saved(page))[0].cursor).toBe(1);
   await tracePath(page, boatPaths[0], partial, 1);
@@ -64,14 +55,15 @@ test('A-04/A-05: Rot und Silber auf einer Kontur; drei Schritte, Hilfe und Modus
   expect(await pixel(page, { x: 270, y: 156 })).toEqual([239, 64, 84, 255]);
   expect(await pixel(page, { x: 133, y: 304 })).not.toEqual([239, 64, 84, 255]);
   await tracePath(page, boatPaths[1], 0, 0.56);
-  await page.getByRole('button', { name: 'Helfen' }).click();
+  await useTool(page, 'Helfen');
   await expect.poll(async () => (await saved(page))[0].trace?.step).toBe(2);
   await tracePath(page, boatPaths[2], 0, 1);
-  await expect(page.getByRole('button', { name: 'Pinsel', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Rückgängig' }).click();
-  await expect(page.getByRole('button', { name: 'Helfen' })).toBeVisible();
-  await page.getByRole('button', { name: 'Wiederholen' }).click();
-  await expect(page.getByRole('button', { name: 'Pinsel', exact: true })).toBeVisible();
+  await expect((await tools(page)).getByRole('button', { name: 'Pinsel', exact: true })).toBeVisible();
+  await useTool(page, 'Rückgängig');
+  await expect((await tools(page)).getByRole('button', { name: 'Helfen' })).toBeVisible();
+  await useTool(page, 'Wiederholen');
+  await expect((await tools(page)).getByRole('button', { name: 'Pinsel', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Schließen' }).click();
   expect(await pixel(page, { x: 270, y: 156 })).toEqual([239, 64, 84, 255]);
 });
 
@@ -103,6 +95,7 @@ test('A-06: zwei Pointer, Browserabbruch und Größenwechsel erzeugen keine Geis
 });
 
 test('A-07: kompletter Farbkasten in der Bildschirmmatrix', async ({ page }) => {
+  test.setTimeout(75_000);
   const normal = ['Erdbeere', 'Orange', 'Sonnengelb', 'Limette', 'Grasgrün', 'Türkis', 'Himmelblau', 'Ozean',
     'Violett', 'Pink', 'Rosa', 'Pfirsich', 'Braun', 'Grau', 'Schwarz', 'Weiß'];
   const glitter = ['Gold', 'Roségold', 'Rubin', 'Feenpink', 'Amethyst', 'Saphir', 'Lagune', 'Silber'];
@@ -110,26 +103,22 @@ test('A-07: kompletter Farbkasten in der Bildschirmmatrix', async ({ page }) => 
   await openMotif(page, 'Ausmalen');
   for (const [width, height] of [[360, 800], [800, 360], [768, 1024], [1024, 768], [1440, 900]]) {
     await page.setViewportSize({ width, height });
-    await page.getByRole('button', { name: 'Farben', exact: true }).click();
-    const first = page.getByRole('button', { name: 'Erste Farbseite' });
-    if (await first.isEnabled()) await first.click();
-    for (const label of normal) {
-      if (label === 'Violett') await page.getByRole('button', { name: 'Zweite Farbseite' }).click();
-      const swatch = page.getByRole('button', { name: label, exact: true });
-      await swatch.click();
-      await expect(swatch).toHaveAttribute('aria-pressed', 'true');
-      const box = (await swatch.boundingBox())!;
-      expect(box.width).toBeGreaterThanOrEqual(56);
-      expect(box.height).toBeGreaterThanOrEqual(56);
-    }
-    await page.getByRole('button', { name: 'Glitzer', exact: true }).click();
-    for (const label of glitter) {
-      const swatch = page.getByRole('button', { name: label, exact: true });
-      await swatch.click();
-      await expect(swatch).toHaveAttribute('aria-pressed', 'true');
-      await expect(swatch.locator('.swatch')).toHaveCSS('background-image', /data:image\/png/);
+    for (const [material, labels] of [['Farben', normal], ['Glitzer', glitter]] as const) {
+      let panel = await colorPanel(page, material);
+      for (const label of labels) {
+        const swatch = panel.getByRole('button', { name: label, exact: true });
+        const box = (await swatch.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(56);
+        expect(box.height).toBeGreaterThanOrEqual(56);
+        if (material === 'Glitzer') await expect(swatch.locator('.swatch')).toHaveCSS('background-image', /data:image\/png/);
+        await swatch.click();
+        panel = await colorPanel(page);
+        await expect(panel.getByRole('button', { name: label, exact: true })).toHaveAttribute('aria-pressed', 'true');
+      }
+      await panel.getByRole('button', { name: 'Schließen' }).click();
     }
     await expect(page.getByLabel('Zeichenfläche')).toBeInViewport();
+    expect((await page.getByLabel('Zeichenfläche').boundingBox())!.height).toBeGreaterThan(height - 100);
     await expect(page.getByRole('button', { name: 'Fertig', exact: true })).toBeInViewport();
   }
 });
@@ -137,8 +126,7 @@ test('A-07: kompletter Farbkasten in der Bildschirmmatrix', async ({ page }) => 
 test('A-08: nach Teilstrecke wieder öffnen und PNG ohne Hilfen exportieren', async ({ page, context }) => {
   await page.goto('/');
   await openMotif(page, 'Nachzeichnen');
-  await page.getByRole('button', { name: 'Glitzer', exact: true }).click();
-  await page.getByRole('button', { name: 'Gold', exact: true }).click();
+  await chooseColor(page, 'Gold', 'Glitzer');
   await tracePath(page, boatPaths[0], 0, 0.31);
   await expect.poll(async () => (await saved(page))[0].cursor).toBe(1);
   const work = (await saved(page))[0];

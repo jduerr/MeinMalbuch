@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  append, isTracing, moveHistory, newDrawing, traceState, type Action, type Drawing, type Mode, type Settings,
+  append, currentWallpaper, isTracing, moveHistory, newDrawing, traceState, type Action, type Drawing, type Mode, type Settings,
 } from '../engine/document';
 import { selectedInk } from '../engine/palette';
 import { asset, useOffline } from '../offline/client';
 import type { Catalog, Entry, Template } from '../templates/types';
 import { AtelierArt } from './Artwork';
-import { HoldButton, IconButton, Modal, Palette } from './Controls';
+import { ColorSample, HoldButton, IconButton, Modal, Palette } from './Controls';
 import { DrawingCanvas } from './DrawingCanvas';
+import { EditorTools, WallpaperPicker } from './EditorTools';
 import { Icon, type IconName } from './Icon';
 import { Parents, Thumbnail } from './Parents';
 import { Result } from './Result';
 import { useLibrary } from './useLibrary';
 
 type Screen = 'home' | 'catalog' | 'editor' | 'gallery' | 'result';
+type Panel = 'tools' | 'colors' | 'regions' | 'wallpaper';
+const panelTitles: Record<Panel, string> = { tools: 'Werkzeuge', colors: 'Farbpalette', regions: 'Fläche füllen', wallpaper: 'Tapeten' };
 const themes: Record<string, IconName> = { meer: 'wave', natur: 'leaf', verkehr: 'car', tiere: 'paw' };
 
 function useCatalog() {
@@ -48,8 +51,7 @@ export function App() {
   const [drawing, setDrawing] = useState<Drawing>();
   const current = useRef<Drawing>(undefined);
   const [parents, setParents] = useState(false);
-  const [extra, setExtra] = useState(false);
-  const [regions, setRegions] = useState(false);
+  const [panel, setPanel] = useState<Panel | null>(null);
   const [muted, setMuted] = useState(initialMute);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -116,7 +118,7 @@ export function App() {
 
   function openDrawing(value: Drawing, persist = false) {
     publish(value, persist);
-    setExtra(false);
+    setPanel(null);
     setScreen('editor');
   }
 
@@ -144,7 +146,7 @@ export function App() {
       void library.save(current.current, true);
       if (next !== 'result' && next !== 'editor') current.current = undefined;
     }
-    setExtra(false);
+    setPanel(null);
     setScreen(next);
   }
 
@@ -200,8 +202,14 @@ export function App() {
         }} /><strong className="header-title">{headerTitle}</strong></>}
       <div className="header-actions">
         {!editing && offline.ready && <span className="offline-badge"><Icon name="wifi" size={18} /> Offline bereit</span>}
-        {editing && <button className="action primary done" onClick={end}><Icon name="check" /> Fertig</button>}
+        {editing && <button className="action primary done" aria-label="Fertig" onClick={end}><Icon name="check" /><span>Fertig</span></button>}
         <IconButton icon={muted ? 'mute' : 'sound'} label={muted ? 'Ton einschalten' : 'Stummschalten'} pressed={muted} onClick={mute} />
+        {editing && <>
+          <IconButton icon="tools" label="Werkzeuge öffnen" dialog onClick={() => setPanel('tools')} />
+          <IconButton icon="palette" label="Farbpalette öffnen" dialog className="open-colors" onClick={() => setPanel('colors')}>
+            <ColorSample settings={drawing.settings} />
+          </IconButton>
+        </>}
       </div>
     </header>
     {screen === 'home' && <main ref={home} tabIndex={-1} className="page home-page">
@@ -261,47 +269,35 @@ export function App() {
     {editing && <main ref={home} tabIndex={-1} className="editor">
       <section className="workarea" aria-label={tracing ? 'Nachzeichnen' : 'Malen'}>
         {(library.fault || message) && <p className={`canvas-message ${library.fault ? 'warning' : ''}`} role="status">{library.fault || message}</p>}
-        <div className="sheet"><DrawingCanvas key={drawing.id} drawing={drawing} commit={commit} announce={announce} hint={hint} diagnose={author && !tracing} /></div>
+        <div className="sheet"><DrawingCanvas key={drawing.id} drawing={drawing} commit={commit} announce={announce}
+          hint={hint} diagnose={author && !tracing} paused={Boolean(panel || parents)} /></div>
+        {library.status && <span className="editor-status" role="status">{library.status}</span>}
       </section>
-      <aside className="workbench" aria-label="Malwerkzeuge">
-        <div className="tools">
-          <IconButton icon="undo" label="Rückgängig" disabled={!drawing.cursor} onClick={() => stepHistory(-1)} />
-          <IconButton icon="redo" label="Wiederholen" disabled={drawing.cursor >= drawing.actions.length} onClick={() => stepHistory(1)} />
-          {tracing ? <>
-            <IconButton icon="help" label="Helfen" onClick={() => traceHelp('help')} />
-            <IconButton icon="next" label="Weiter zum Ausmalen" onClick={() => traceHelp('skip')} />
-          </> : <>
-            <IconButton icon="brush" label="Pinsel" pressed={drawing.settings.tool === 'brush'} onClick={() => changeSettings({ ...drawing.settings, tool: 'brush' })} />
-            <IconButton icon="pen" label="Stift" pressed={drawing.settings.tool === 'pen'} onClick={() => changeSettings({ ...drawing.settings, tool: 'pen' })} />
-          </>}
-          <IconButton icon={extra ? 'up' : 'expand'} label={extra ? 'Werkzeuge einklappen' : 'Weitere Werkzeuge'} pressed={extra} onClick={() => setExtra(!extra)} />
-        </div>
-        {extra && <div className="extra-tools">
-          {tracing ? <button className="action" onClick={() => setHint(hint + 1)}><Icon name="play" /> Richtung zeigen</button> : <>
-            <IconButton icon="fill" label="Farbeimer" pressed={drawing.settings.tool === 'fill'} onClick={() => changeSettings({ ...drawing.settings, tool: 'fill' })} />
-            <IconButton icon="eraser" label="Radierer" pressed={drawing.settings.tool === 'eraser'} onClick={() => changeSettings({ ...drawing.settings, tool: 'eraser' })} />
-            {([0, 1, 2] as const).map(size => <button key={size} className="icon-button" aria-label={['Dünn', 'Mittel', 'Breit'][size]}
-              aria-pressed={drawing.settings.size === size} onClick={() => changeSettings({ ...drawing.settings, size })}>
-              <span className={`brush-size size-${size}`} /></button>)}
-            <button className="action region-button" onClick={() => setRegions(true)}><Icon name="list" /> Fläche füllen</button>
-          </>}
-        </div>}
-        <Palette settings={drawing.settings} update={changeSettings} />
-        <div className="bench-footer"><span role="status">{library.status}</span><HoldButton onOpen={() => setParents(true)} /></div>
-      </aside>
     </main>}
     {screen === 'result' && drawing && <Result drawing={drawing} replay={replay}
       again={() => { sound(drawing); setReplay(replay + 1); }} continueDrawing={() => enter('editor')} newPicture={() => enter('home')} />}
     {!editing && <footer className="app-footer"><span><Icon name="heart" size={19} /> Ein kleines Atelier für große Ideen.</span><HoldButton onOpen={() => setParents(true)} /></footer>}
-    {regions && drawing && <Modal title="Fläche füllen" close={() => setRegions(false)}>
-      <p>Wähle die Fläche, die du mit deiner Farbe füllen möchtest.</p>
-      <div className="region-list">
+    {editing && panel && <Modal key={panel} title={panelTitles[panel]} large close={() => setPanel(null)}>
+      {panel === 'tools' && <EditorTools drawing={drawing} tracing={Boolean(tracing)} change={changeSettings} history={stepHistory}
+        help={() => { traceHelp('help'); setPanel(null); }} skip={() => { traceHelp('skip'); setPanel(null); }}
+        hint={() => { setHint(hint + 1); setPanel(null); }} regions={() => setPanel('regions')}
+        wallpaper={() => setPanel('wallpaper')} parents={() => { setPanel(null); setParents(true); }} close={() => setPanel(null)} />}
+      {panel === 'colors' && <Palette settings={drawing.settings} update={changeSettings}
+        choose={settings => { changeSettings(settings); setPanel(null); }} />}
+      {panel === 'wallpaper' && <WallpaperPicker drawing={drawing} choose={pattern => {
+        if (pattern !== currentWallpaper(drawing)) commit({ kind: 'wallpaper', pattern });
+        setPanel(null);
+      }} />}
+      {panel === 'regions' && <>
+        <p>Wähle die Fläche, die du mit deiner Farbe füllen möchtest.</p>
+        <div className="region-list">
         {(drawing.template?.regions ?? [{ pathId: null, label: { de: 'Ganzes Blatt' } }]).map(region =>
           <button key={region.pathId ?? 'free'} className="action" onClick={() => {
             commit({ kind: 'fill', region: region.pathId, ink: selectedInk(drawing.settings) });
-            setRegions(false);
+            setPanel(null);
           }}><Icon name="fill" /> {region.label.de}</button>)}
-      </div>
+        </div>
+      </>}
     </Modal>}
     {parents && <Parents drawings={library.images} selected={current.current} close={() => setParents(false)}
       update={offline.update} activate={update} fault={library.fault} remove={async id => {

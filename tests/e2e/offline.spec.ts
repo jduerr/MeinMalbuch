@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
-import { boatPaths, canvasImage, openMotif, parents, pixel, saved, stroke, tracePath } from './helpers';
+import { boatPaths, canvasImage, chooseColor, openMotif, parents, pixel, saved, stroke, tools, tracePath, useTool } from './helpers';
 
 const mimes: Record<string, string> = {
   '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -59,19 +59,21 @@ test('A-10: Offline-Neustart, Boot fortsetzen und zuvor ungeöffneten Fisch bear
     await expect(offline.getByText('Offline bereit', { exact: true })).toBeVisible();
     await offline.getByRole('button', { name: /Weitermalen/ }).click();
     expect((await saved(offline))[0].trace?.progress).toBe(progress);
-    await offline.getByRole('button', { name: 'Glitzer', exact: true }).click();
-    await offline.getByRole('button', { name: 'Gold', exact: true }).click();
+    await chooseColor(offline, 'Gold', 'Glitzer');
     await tracePath(offline, boatPaths[0], progress, 1);
     await expect.poll(async () => (await saved(offline))[0].trace?.step).toBe(1);
-    await offline.getByRole('button', { name: 'Weiter zum Ausmalen' }).click();
+    await useTool(offline, 'Weiter zum Ausmalen');
+    await (await tools(offline)).getByRole('button', { name: 'Tapeten' }).click();
+    await offline.getByRole('button', { name: 'Unterwasserwelt' }).click();
+    expect(await pixel(offline, { x: 45, y: 48 })).not.toEqual([255, 255, 255, 255]);
     await stroke(offline, [{ x: 213, y: 240 }, { x: 485, y: 302 }]);
     expect(await pixel(offline, { x: 409, y: 260 })).toEqual([255, 255, 255, 255]);
     await offline.getByRole('button', { name: 'Fertig', exact: true }).click();
     await expect(offline.getByLabel('Dein fertiges Bild')).toBeVisible();
     await offline.getByRole('button', { name: 'Neues Bild' }).click();
     await openMotif(offline, 'Nachzeichnen', 'Fisch');
-    await offline.getByRole('button', { name: 'Helfen' }).click();
-    await offline.getByRole('button', { name: 'Weiter zum Ausmalen' }).click();
+    await useTool(offline, 'Helfen');
+    await useTool(offline, 'Weiter zum Ausmalen');
     await stroke(offline, [{ x: 386, y: 265 }]);
     await expect.poll(async () => (await saved(offline))[0].cursor).toBe(3);
     await offline.getByRole('button', { name: 'Fertig', exact: true }).click();
@@ -142,7 +144,8 @@ test('A-09/A-11: Birne per Dateipaar, beschädigtes Update, konsistenter Wechsel
     await expect.poll(async () => (await saved(page))[0].template?.revision).toBe(2);
     await page.getByRole('button', { name: 'Zurück' }).click();
     await openMotif(page, 'Ausmalen', 'Birne');
-    await expect(page.getByRole('button', { name: 'Pinsel', exact: true })).toBeVisible();
+    await expect((await tools(page)).getByRole('button', { name: 'Pinsel', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Schließen' }).click();
     await page.getByRole('button', { name: 'Zurück' }).click();
     await page.getByRole('button', { name: /^Nachzeichnen/ }).click();
     await expect(page.getByRole('button', { name: 'Birne', exact: true })).toHaveCount(0);

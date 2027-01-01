@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Material, Settings } from '../engine/document';
 import { glitterTile } from '../engine/glitter';
 import { colors, paletteInk } from '../engine/palette';
 import { Icon, type IconName } from './Icon';
 
-export function IconButton({ icon, label, onClick, pressed, disabled, className = '', children }: {
+export function IconButton({ icon, label, onClick, pressed, disabled, dialog, className = '', children }: {
   icon: IconName; label: string; onClick: () => void; pressed?: boolean; disabled?: boolean;
-  className?: string; children?: ReactNode;
+  className?: string; children?: ReactNode; dialog?: boolean;
 }) {
   return <button type="button" className={`icon-button ${className}`} aria-label={label} title={label}
-    aria-pressed={pressed} disabled={disabled} onClick={onClick}><Icon name={icon} />{children}</button>;
+    aria-pressed={pressed} aria-haspopup={dialog ? 'dialog' : undefined}
+    disabled={disabled} onClick={onClick}><Icon name={icon} />{children}</button>;
 }
 
 const samples = new Map<number, string>();
@@ -23,45 +24,43 @@ function swatchStyle(material: Material, index: number) {
   } as CSSProperties;
 }
 
-export function Palette({ settings, update }: { settings: Settings; update: (settings: Settings) => void }) {
+export function ColorSample({ settings }: { settings: Settings }) {
   const material = settings.material;
   const index = settings[material];
-  const page = material === 'glitter' ? 0 : settings.page;
-  const catalog = colors[material];
-  function chooseTab(next: Material) {
-    update({ ...settings, material: next });
-  }
-  const selectedName = catalog[index][0];
+  return <span aria-hidden="true" className={`swatch ${settings.rainbow ? 'rainbow-swatch' : ''}`}
+    title={settings.rainbow ? 'Regenbogen' : colors[material][index][0]} style={swatchStyle(material, index)} />;
+}
+
+export function Palette({ settings, update, choose }: {
+  settings: Settings; update: (settings: Settings) => void; choose: (settings: Settings) => void;
+}) {
+  const { material } = settings;
   return <section className="palette" aria-label="Farbkasten">
     <div className="palette-heading">
       <div className="material-tabs" aria-label="Material">
-        <button type="button" aria-pressed={material === 'plain'} onClick={() => chooseTab('plain')}>
+        <button type="button" aria-pressed={material === 'plain'} onClick={() => update({ ...settings, material: 'plain' })}>
           <Icon name="palette" size={22} /> Farben
         </button>
-        <button type="button" aria-pressed={material === 'glitter'} onClick={() => chooseTab('glitter')}>
+        <button type="button" aria-pressed={material === 'glitter'} onClick={() => update({ ...settings, material: 'glitter' })}>
           <Icon name="sparkles" size={22} /> Glitzer
         </button>
       </div>
-      <div className="active-swatch" title={selectedName} aria-label={`Aktive Farbe: ${selectedName}`}>
-        <span className="swatch" style={swatchStyle(material, index)} /><Icon name="pen" size={21} />
-      </div>
     </div>
-    <div className="palette-body">
-      <div className="swatches">
-        {catalog.slice(page * 8, page * 8 + 8).map(([name], offset) => {
-          const item = page * 8 + offset;
-          return <button type="button" key={name} className="paint-choice" aria-label={name} aria-pressed={item === index}
-            title={name} onClick={() => update({ ...settings, [material]: item })}>
+    <button type="button" className="action rainbow-choice" aria-pressed={Boolean(settings.rainbow)}
+      onClick={() => choose({ ...settings, rainbow: true })}>
+      <span className="swatch rainbow-swatch" /><span><strong>Regenbogen</strong><small>Die Farbe wechselt beim Malen</small></span>
+      {settings.rainbow && <Icon name="check" />}
+    </button>
+    <div className="swatches">
+        {colors[material].map(([name], item) => {
+          const active = !settings.rainbow && item === settings[material];
+          return <button type="button" key={name} className="paint-choice" aria-label={name} aria-pressed={active}
+            title={name} onClick={() => choose({ ...settings, [material]: item, rainbow: false })}>
             <span className="swatch" style={swatchStyle(material, item)}>
-              {item === index && <span className="swatch-check"><Icon name="check" size={16} /></span>}
+              {active && <span className="swatch-check"><Icon name="check" size={16} /></span>}
             </span>
           </button>;
         })}
-      </div>
-      {material === 'plain' && <div className="palette-pages">
-        <IconButton icon="up" label="Erste Farbseite" disabled={page === 0} onClick={() => update({ ...settings, page: 0 })} />
-        <IconButton icon="expand" label="Zweite Farbseite" disabled={page === 1} onClick={() => update({ ...settings, page: 1 })} />
-      </div>}
     </div>
   </section>;
 }
@@ -93,14 +92,26 @@ export function HoldButton({ onOpen }: { onOpen: () => void }) {
   </button>;
 }
 
-export function Modal({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Modal({ title, children, close, large = false }: {
+  title: string; children: ReactNode; close: () => void; large?: boolean;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!;
+    const opener = document.activeElement;
     dialog.showModal();
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
-  return <dialog ref={ref} aria-label={title} onCancel={event => { event.preventDefault(); close(); }}>
+  return <dialog ref={ref} aria-label={title} className={large ? 'editor-popover' : undefined}
+    onClick={event => {
+      if (event.target !== event.currentTarget) return;
+      const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) close();
+    }}
+    onCancel={event => { event.preventDefault(); close(); }}>
     <div className="dialog-heading"><h2>{title}</h2><IconButton icon="close" label="Schließen" onClick={close} /></div>
     {children}
   </dialog>;
