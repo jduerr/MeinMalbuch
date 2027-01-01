@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="rosen">
+    <path id="rose-links" d="M160 200 A60 60 0 1 0 280 200 A60 60 0 1 0 160 200 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="rose-rechts" d="M370 230 A50 50 0 1 0 470 230 A50 50 0 1 0 370 230 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="blatt-links" d="M220 320 Q180 300 160 320 Q180 345 220 330 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="blatt-rechts" d="M420 350 Q460 330 480 350 Q460 375 420 360 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="stengel" d="M220 260 L220 400 M420 280 L420 400"
+          fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+    <path id="rose-spinne" d="M220 200 Q242 190 236 212 Q228 234 204 224 Q182 212 194 188 Q206 166 232 174 M420 230 Q438 222 433 240 Q426 258 407 250 Q389 240 399 220 Q409 202 430 209"
+          fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="blatt-adern" d="M212 322 L176 318 M428 352 L464 348"
+          fill="none" stroke="#3E9B4F" stroke-width="4" stroke-linecap="round"/>
+    <path id="hilfe-rose-links" d="M160 200 A60 60 0 1 0 280 200 A60 60 0 1 0 160 200 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="wiese" d="M60 412 L580 412"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

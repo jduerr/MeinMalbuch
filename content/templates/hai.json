@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "hai",
+  "revision": 1,
+  "title": { "de": "Hai" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 350,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "rugflosse", "label": { "de": "Rückenflosse" } },
+    { "pathId": "staartflosse", "label": { "de": "Schwanzflosse" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "rugflosse" },
+    { "pathId": "staartflosse" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "hai", "pivot": [320, 348], "durationMs": 2400, "sound": "water"
+  }
+}

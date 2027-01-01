@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="bus">
+    <path id="karosserie" d="M100 340 L100 200 Q100 180 120 180 L520 180 Q540 180 540 200 L540 340 Z M130 210 L230 210 L230 280 L130 280 Z M260 210 L360 210 L360 280 L260 280 Z M390 210 L490 210 L490 280 L390 280 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rad-vorn" d="M154 380 A36 36 0 1 0 226 380 A36 36 0 1 0 154 380 Z M178 380 A12 12 0 1 0 202 380 A12 12 0 1 0 178 380 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="rad-hinten" d="M414 380 A36 36 0 1 0 486 380 A36 36 0 1 0 414 380 Z M438 380 A12 12 0 1 0 462 380 A12 12 0 1 0 438 380 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="kreis-vorn" d="M154 380 A36 36 0 1 0 226 380 A36 36 0 1 0 154 380 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="kreis-hinten" d="M414 380 A36 36 0 1 0 486 380 A36 36 0 1 0 414 380 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="naben" d="M178 380 A12 12 0 1 0 202 380 A12 12 0 1 0 178 380 Z M438 380 A12 12 0 1 0 462 380 A12 12 0 1 0 438 380 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="fenster" d="M130 210 L230 210 L230 280 L130 280 Z M260 210 L360 210 L360 280 L260 280 Z M390 210 L490 210 L490 280 L390 280 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="7" stroke-linejoin="round"/>
+    <path id="hilfe-karosserie" d="M100 340 L100 200 Q100 180 120 180 L520 180 Q540 180 540 200 L540 340 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="strasse" d="M58 440 L582 440"
+        fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+</svg>

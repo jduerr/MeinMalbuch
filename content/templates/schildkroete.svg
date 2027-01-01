@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="schildkroete">
+    <path id="panzer" d="M180 300 Q180 180 320 180 Q460 180 460 300 Q460 330 430 330 L210 330 Q180 330 180 300 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kopf" d="M97 258 Q97 220 135 220 Q173 220 173 258 Q173 296 135 296 Q97 296 97 258 Z M117 250 A8 8 0 1 0 133 250 A8 8 0 1 0 117 250 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge" d="M117 250 A8 8 0 1 0 133 250 A8 8 0 1 0 117 250 Z"
+          fill="#FFFFFF"/>
+    <path id="pupille" d="M121 251 A4 4 0 1 0 129 251 A4 4 0 1 0 121 251 Z" fill="#293958"/>
+    <path id="laecheln" d="M104 274 Q117 284 131 278" fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="hals" d="M173 258 L197 258"
+          fill="none" stroke="#293958" stroke-width="14" stroke-linecap="round"/>
+    <path id="flosse-vorne-links" d="M225 340 Q200 400 245 420 Q265 380 262 340 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="flosse-vorne-rechts" d="M378 340 Q375 380 395 420 Q440 400 415 340 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="flosse-hinten-links" d="M185 335 Q150 370 175 395 Q200 370 205 335 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="flosse-hinten-rechts" d="M435 335 Q440 370 465 395 Q490 370 455 335 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="panzer-muster" d="M245 195 Q250 265 240 328 M320 186 L320 328 M395 195 Q390 265 400 328 M192 268 L448 268"
+          fill="none" stroke="#55B9DD" stroke-width="6" stroke-linecap="round"/>
+    <path id="hilfe-kopf" d="M97 258 Q97 220 135 220 Q173 220 173 258 Q173 296 135 296 Q97 296 97 258 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="blasen" d="M520 130 A12 12 0 1 0 544 130 A12 12 0 1 0 520 130 Z M556 88 A8 8 0 1 0 572 88 A8 8 0 1 0 556 88 Z M508 66 A6 6 0 1 0 520 66 A6 6 0 1 0 508 66 Z"
+        fill="none" stroke="#55B9DD" stroke-width="6"/>
+  <path id="wellen" d="M58 470 Q123 445 188 470 T318 470 T448 470 T578 470"
+        fill="none" stroke="#55B9DD" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="fahrrad">
+    <path id="rad-vorn" d="M90 360 A90 90 0 1 0 270 360 A90 90 0 1 0 90 360 Z M164 360 A16 16 0 1 0 196 360 A16 16 0 1 0 164 360 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="rad-hinten" d="M370 360 A90 90 0 1 0 550 360 A90 90 0 1 0 370 360 Z M444 360 A16 16 0 1 0 476 360 A16 16 0 1 0 444 360 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="kreis-vorn" d="M90 360 A90 90 0 1 0 270 360 A90 90 0 1 0 90 360 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="kreis-hinten" d="M370 360 A90 90 0 1 0 550 360 A90 90 0 1 0 370 360 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="naben" d="M164 360 A16 16 0 1 0 196 360 A16 16 0 1 0 164 360 Z M444 360 A16 16 0 1 0 476 360 A16 16 0 1 0 444 360 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="rahmen" d="M460 360 L300 370 L335 235 L225 235 L180 360 M300 370 L225 235 M460 360 L335 235"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="sattel" d="M295 205 Q335 185 375 205 Q335 222 295 205 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="sattel-stuetze" d="M335 235 L335 212"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="lenker" d="M225 235 L225 195 M203 195 L247 195"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linecap="round"/>
+    <path id="kurbel" d="M300 370 L300 402 M282 402 L318 402"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path id="weg" d="M58 470 L582 470"
+        fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+</svg>

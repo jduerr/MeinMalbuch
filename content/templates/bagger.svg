@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="bagger">
+    <path id="raupen" d="M166 400 L354 400 A26 26 0 0 1 380 426 A26 26 0 0 1 354 452 L166 452 A26 26 0 0 1 140 426 A26 26 0 0 1 166 400 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="karosserie" d="M180 330 L340 330 Q360 330 360 350 L360 376 Q360 396 340 396 L180 396 Q160 396 160 376 L160 350 Q160 330 180 330 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kabine" d="M190 326 L190 266 Q190 250 206 250 L260 250 Q276 250 276 266 L276 326 Z M204 264 L262 264 L262 300 L204 300 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="arm" d="M360 350 L468 214 L504 242 L360 376 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="schaufel" d="M504 242 L570 262 L556 340 L480 322 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fenster" d="M204 264 L262 264 L262 300 L204 300 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="7" stroke-linejoin="round"/>
+    <path id="rollen" d="M168 426 A12 12 0 1 0 192 426 A12 12 0 1 0 168 426 Z M328 426 A12 12 0 1 0 352 426 A12 12 0 1 0 328 426 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="gelenke" d="M353 363 A7 7 0 1 0 367 363 A7 7 0 1 0 353 363 Z M479 228 A7 7 0 1 0 493 228 A7 7 0 1 0 479 228 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="zaehne" d="M492 318 L498 336 M516 324 L522 342 M540 330 L546 348"
+          fill="none" stroke="#293958" stroke-width="6" stroke-linecap="round"/>
+    <path id="hilfe-kabine" d="M190 326 L190 266 Q190 250 206 250 L260 250 Q276 250 276 266 L276 326 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="erde" d="M60 470 L580 470"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

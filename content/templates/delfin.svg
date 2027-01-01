@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="delfin">
+    <path id="koerper" d="M100 270 Q110 190 210 165 Q240 157 270 150 Q320 135 370 155 Q470 190 550 265 Q470 330 380 335 Q270 345 190 325 Q120 305 100 270 Z M155 235 A10 10 0 1 0 175 235 A10 10 0 1 0 155 235 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="umriss" d="M100 270 Q110 190 210 165 Q240 157 270 150 Q320 135 370 155 Q470 190 550 265 Q470 330 380 335 Q270 345 190 325 Q120 305 100 270 Z"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rugflosse" d="M270 150 Q285 95 330 75 Q345 120 370 155 Q320 135 270 150 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="schwanz" d="M550 265 Q590 235 630 210 Q612 265 630 320 Q590 295 550 265 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="brustflosse" d="M285 355 Q310 425 365 425 Q345 385 335 358 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge" d="M155 235 A10 10 0 1 0 175 235 A10 10 0 1 0 155 235 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupille" d="M161 236 A4 4 0 1 0 169 236 A4 4 0 1 0 161 236 Z" fill="#293958"/>
+    <path id="laecheln" d="M103 283 Q122 297 146 292" fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path id="blasen" d="M520 150 A12 12 0 1 0 544 150 A12 12 0 1 0 520 150 Z M560 100 A9 9 0 1 0 578 100 A9 9 0 1 0 560 100 Z M505 80 A7 7 0 1 0 519 80 A7 7 0 1 0 505 80 Z"
+        fill="none" stroke="#55B9DD" stroke-width="6"/>
+  <path id="wellen" d="M58 458 Q123 430 188 458 T318 458 T448 458 T578 458"
+        fill="none" stroke="#55B9DD" stroke-width="10" stroke-linecap="round"/>
+</svg>

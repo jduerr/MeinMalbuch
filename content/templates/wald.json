@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "wald",
+  "revision": 1,
+  "title": { "de": "Wald" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 400,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "krone-links", "label": { "de": "Krone links" } },
+    { "pathId": "stamm-links", "label": { "de": "Stamm links" } },
+    { "pathId": "krone-mitte", "label": { "de": "Krone Mitte" } },
+    { "pathId": "stamm-mitte", "label": { "de": "Stamm Mitte" } },
+    { "pathId": "krone-rechts", "label": { "de": "Krone rechts" } },
+    { "pathId": "stamm-rechts", "label": { "de": "Stamm rechts" } }
+  ],
+  "tracing": [
+    { "pathId": "krone-links" },
+    { "pathId": "stamm-links" },
+    { "pathId": "krone-mitte" },
+    { "pathId": "stamm-mitte" },
+    { "pathId": "krone-rechts" },
+    { "pathId": "stamm-rechts" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "wald", "pivot": [320, 448], "durationMs": 2400, "sound": "chime"
+  }
+}

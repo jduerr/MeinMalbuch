@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="ampel">
+    <path id="gehause" d="M220 80 Q220 60 240 60 L400 60 Q420 60 420 80 L420 300 Q420 320 400 320 L240 320 Q220 320 220 300 Z M288 120 A32 32 0 1 0 352 120 A32 32 0 1 0 288 120 Z M288 200 A32 32 0 1 0 352 200 A32 32 0 1 0 288 200 Z M288 280 A32 32 0 1 0 352 280 A32 32 0 1 0 288 280 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="licht-rot" d="M288 120 A32 32 0 1 0 352 120 A32 32 0 1 0 288 120 Z"
+          fill="#FFFFFF"/>
+    <path id="licht-gelb" d="M288 200 A32 32 0 1 0 352 200 A32 32 0 1 0 288 200 Z"
+          fill="#FFFFFF"/>
+    <path id="licht-gruen" d="M288 280 A32 32 0 1 0 352 280 A32 32 0 1 0 288 280 Z"
+          fill="#FFFFFF"/>
+    <path id="mast" d="M306 320 L334 320 L334 470 L306 470 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fuss" d="M260 470 L380 470 L360 496 L280 496 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="hilfe-gehause" d="M220 80 Q220 60 240 60 L400 60 Q420 60 420 80 L420 300 Q420 320 400 320 L240 320 Q220 320 220 300 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="erde" d="M120 508 L520 508"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

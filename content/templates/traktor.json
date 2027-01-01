@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "traktor",
+  "revision": 1,
+  "title": { "de": "Traktor" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 300,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "haube", "label": { "de": "Haube" } },
+    { "pathId": "kabine", "label": { "de": "Kabine" } },
+    { "pathId": "rad-hinten", "label": { "de": "Hinterrad" } },
+    { "pathId": "rad-vorne", "label": { "de": "Vorderrad" } }
+  ],
+  "tracing": [
+    { "pathId": "haube" },
+    { "pathId": "hilfe-kabine" },
+    { "pathId": "rad-hinten" },
+    { "pathId": "rad-vorne" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "traktor", "pivot": [320, 484], "durationMs": 2400, "sound": "chime"
+  }
+}

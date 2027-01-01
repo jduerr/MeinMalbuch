@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="park">
+    <path id="wippe" d="M120 330 L300 300 L304 322 L124 352 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="wippe-fuss" d="M210 342 L178 420 L242 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rutsche" d="M380 200 L420 200 L420 300 Q420 330 450 340 L560 380 L550 402 L440 362 Q390 344 388 300 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rutsche-leiter" d="M340 420 L340 240 M372 420 L372 216 M340 260 L372 260 M340 300 L372 300 M340 340 L372 340 M340 380 L372 380"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="sandkiste" d="M440 440 Q440 415 480 415 L580 415 Q620 415 620 440 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="baum" d="M30 200 A45 45 0 1 0 120 200 A45 45 0 1 0 30 200 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="baum-stamm" d="M64 250 L64 420 L86 420 L86 250 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="sonne" d="M540 90 A30 30 0 1 0 600 90 A30 30 0 1 0 540 90 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8"/>
+    <path id="sonnenstrahlen" d="M570 40 L570 24 M570 140 L570 156 M520 90 L504 90 M620 90 L636 90 M535 55 L524 44 M605 55 L616 44 M535 125 L524 136 M605 125 L616 136"
+          fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round"/>
+    <path id="wippen-griff" d="M120 330 L100 316 M300 300 L320 286"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path id="wiese" d="M60 428 L380 428 M420 452 L620 452"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="ballon">
+    <path id="huelle" d="M320 70 Q455 70 472 195 Q486 300 380 370 L260 370 Q154 300 168 195 Q185 70 320 70 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="korb" d="M282 420 L358 420 L350 472 L290 472 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="seile" d="M282 372 L290 418 M358 372 L350 418"
+          fill="none" stroke="#293958" stroke-width="6" stroke-linecap="round"/>
+    <path id="streifen" d="M320 70 Q305 220 320 370 M243 88 Q212 230 278 368 M397 88 Q428 230 362 368"
+          fill="none" stroke="#55B9DD" stroke-width="6" stroke-linecap="round"/>
+    <path id="hilfe-huelle" d="M320 70 Q455 70 472 195 Q486 300 380 370 L260 370 Q154 300 168 195 Q185 70 320 70 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="wolke-1" d="M110 150 Q110 130 130 130 Q135 112 155 116 Q175 120 173 136 Q190 138 188 152 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="wolke-2" d="M480 330 Q480 310 500 310 Q505 292 525 296 Q545 300 543 316 Q560 318 558 332 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

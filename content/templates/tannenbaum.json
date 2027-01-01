@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "tannenbaum",
+  "revision": 1,
+  "title": { "de": "Tannenbaum" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 410,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "baum", "label": { "de": "Baum" } },
+    { "pathId": "stamm", "label": { "de": "Stamm" } },
+    { "pathId": "stern", "label": { "de": "Stern" } }
+  ],
+  "tracing": [
+    { "pathId": "baum" },
+    { "pathId": "stamm" },
+    { "pathId": "stern" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "tannenbaum", "pivot": [320, 500], "durationMs": 2400, "sound": "chime"
+  }
+}

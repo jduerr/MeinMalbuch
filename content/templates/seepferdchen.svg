@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="seepferdchen">
+    <path id="koerper" d="M130 170 Q138 132 178 120 Q198 86 224 78 Q242 90 234 116 Q288 142 302 192 Q314 244 294 284 Q272 330 278 368 Q286 416 244 430 Q196 444 166 410 Q140 378 156 348 Q166 330 186 336 Q198 344 190 358 Q176 376 192 392 Q212 408 234 394 Q254 378 252 336 Q250 296 240 258 Q232 220 196 200 Q160 186 130 170 Z M191 145 A9 9 0 1 0 209 145 A9 9 0 1 0 191 145 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="flosse" d="M302 192 Q345 220 330 260 Q318 285 294 284 Q314 244 302 192 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge" d="M191 145 A9 9 0 1 0 209 145 A9 9 0 1 0 191 145 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupille" d="M196 146 A4 4 0 1 0 204 146 A4 4 0 1 0 196 146 Z" fill="#293958"/>
+    <path id="maul" d="M132 178 Q150 186 168 184" fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="buche" d="M244 250 Q262 258 250 275 M250 290 Q266 300 254 314"
+          fill="none" stroke="#55B9DD" stroke-width="5" stroke-linecap="round"/>
+    <path id="hilfe-koerper" d="M130 170 Q138 132 178 120 Q198 86 224 78 Q242 90 234 116 Q288 142 302 192 Q314 244 294 284 Q272 330 278 368 Q286 416 244 430 Q196 444 166 410 Q140 378 156 348 Q166 330 186 336 Q198 344 190 358 Q176 376 192 392 Q212 408 234 394 Q254 378 252 336 Q250 296 240 258 Q232 220 196 200 Q160 186 130 170 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="blase-1" d="M480 150 A12 12 0 1 0 504 150 A12 12 0 1 0 480 150 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="5"/>
+  <path id="blase-2" d="M510 100 A8 8 0 1 0 526 100 A8 8 0 1 0 510 100 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="5"/>
+  <path id="hilfe-boden" d="M60 470 Q200 455 320 468 Q450 480 580 462"
+        fill="none" stroke="#55B9DD" stroke-width="8" stroke-linecap="round"/>
+</svg>

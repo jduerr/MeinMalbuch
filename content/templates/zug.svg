@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="zug">
+    <path id="kessel" d="M80 220 Q80 200 100 200 L400 200 L400 380 L100 380 Q80 380 80 360 Z M205 290 A35 35 0 1 0 275 290 A35 35 0 1 0 205 290 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kabine" d="M400 120 L560 120 L560 380 L400 380 Z M430 160 L530 160 L530 250 L430 250 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kamin" d="M120 200 L120 120 Q120 104 136 104 L184 104 Q200 104 200 120 L200 200 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kuppel" d="M280 200 A40 40 0 0 1 360 200 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rad-vorn" d="M114 420 A36 36 0 1 0 186 420 A36 36 0 1 0 114 420 Z M138 420 A12 12 0 1 0 162 420 A12 12 0 1 0 138 420 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="rad-mitte" d="M264 420 A36 36 0 1 0 336 420 A36 36 0 1 0 264 420 Z M288 420 A12 12 0 1 0 312 420 A12 12 0 1 0 288 420 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="rad-hinten" d="M444 420 A36 36 0 1 0 516 420 A36 36 0 1 0 444 420 Z M468 420 A12 12 0 1 0 492 420 A12 12 0 1 0 468 420 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="felge-vorn" d="M114 420 A36 36 0 1 0 186 420 A36 36 0 1 0 114 420 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="felge-mitte" d="M264 420 A36 36 0 1 0 336 420 A36 36 0 1 0 264 420 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="felge-hinten" d="M444 420 A36 36 0 1 0 516 420 A36 36 0 1 0 444 420 Z"
+          fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="naben" d="M138 420 A12 12 0 1 0 162 420 A12 12 0 1 0 138 420 Z M288 420 A12 12 0 1 0 312 420 A12 12 0 1 0 288 420 Z M468 420 A12 12 0 1 0 492 420 A12 12 0 1 0 468 420 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="kabine-fenster" d="M430 160 L530 160 L530 250 L430 250 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="7" stroke-linejoin="round"/>
+    <path id="runder-fenster" d="M205 290 A35 35 0 1 0 275 290 A35 35 0 1 0 205 290 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="hilfe-kessel" d="M80 220 Q80 200 100 200 L400 200 L400 380 L100 380 Q80 380 80 360 Z"
+          fill="none" stroke="none"/>
+    <path id="hilfe-kabine" d="M400 120 L560 120 L560 380 L400 380 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="bahn" d="M58 470 L582 470"
+        fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+</svg>

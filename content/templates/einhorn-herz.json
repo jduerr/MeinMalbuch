@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "einhorn-herz",
+  "revision": 1,
+  "title": { "de": "Einhorn-Herz" },
+  "category": { "id": "einhoerner", "label": { "de": "Einhörner" } },
+  "order": 260,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "herz", "label": { "de": "Herz" } },
+    { "pathId": "horn", "label": { "de": "Horn" } }
+  ],
+  "tracing": [
+    { "pathId": "herz" },
+    { "pathId": "horn" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "einhorn-herz", "pivot": [320, 430], "durationMs": 2400, "sound": "chime"
+  }
+}

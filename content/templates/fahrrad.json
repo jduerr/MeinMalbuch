@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "fahrrad",
+  "revision": 1,
+  "title": { "de": "Fahrrad" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 90,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "rad-vorn", "label": { "de": "Vorderrad" } },
+    { "pathId": "rad-hinten", "label": { "de": "Hinterrad" } },
+    { "pathId": "sattel", "label": { "de": "Sattel" } }
+  ],
+  "tracing": [
+    { "pathId": "kreis-vorn" },
+    { "pathId": "kreis-hinten" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "fahrrad", "pivot": [320, 450], "durationMs": 2400, "sound": "chime"
+  }
+}

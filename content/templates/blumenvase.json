@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "blumenvase",
+  "revision": 1,
+  "title": { "de": "Blumenvase" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 430,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "vase", "label": { "de": "Vase" } },
+    { "pathId": "blume-links", "label": { "de": "Blume links" } },
+    { "pathId": "blume-mitte", "label": { "de": "Blume Mitte" } },
+    { "pathId": "blume-rechts", "label": { "de": "Blume rechts" } }
+  ],
+  "tracing": [
+    { "pathId": "vase" },
+    { "pathId": "blume-links" },
+    { "pathId": "blume-mitte" },
+    { "pathId": "blume-rechts" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "blumenvase", "pivot": [320, 440], "durationMs": 2400, "sound": "chime"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "schildkroete",
+  "revision": 1,
+  "title": { "de": "Schildkröte" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 130,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "panzer", "label": { "de": "Panzer" } },
+    { "pathId": "kopf", "label": { "de": "Kopf" } },
+    { "pathId": "flosse-vorne-links", "label": { "de": "Vordere Flosse links" } },
+    { "pathId": "flosse-vorne-rechts", "label": { "de": "Vordere Flosse rechts" } },
+    { "pathId": "flosse-hinten-links", "label": { "de": "Hintere Flosse links" } },
+    { "pathId": "flosse-hinten-rechts", "label": { "de": "Hintere Flosse rechts" } }
+  ],
+  "tracing": [
+    { "pathId": "panzer" },
+    { "pathId": "hilfe-kopf" },
+    { "pathId": "flosse-vorne-links" },
+    { "pathId": "flosse-vorne-rechts" },
+    { "pathId": "flosse-hinten-links" },
+    { "pathId": "flosse-hinten-rechts" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "schildkroete", "pivot": [320, 420], "durationMs": 2400, "sound": "water"
+  }
+}

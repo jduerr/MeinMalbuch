@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "qualle",
+  "revision": 1,
+  "title": { "de": "Qualle" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 370,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "glocke", "label": { "de": "Glocke" } },
+    { "pathId": "blase-1", "label": { "de": "Blase 1" } },
+    { "pathId": "blase-2", "label": { "de": "Blase 2" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-glocke" },
+    { "pathId": "blase-1" },
+    { "pathId": "blase-2" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "qualle", "pivot": [320, 285], "durationMs": 2400, "sound": "water"
+  }
+}

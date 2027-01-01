@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "delfin",
+  "revision": 1,
+  "title": { "de": "Delfin" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 110,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "rugflosse", "label": { "de": "Rückenflosse" } },
+    { "pathId": "schwanz", "label": { "de": "Schwanzflosse" } },
+    { "pathId": "brustflosse", "label": { "de": "Brustflosse" } }
+  ],
+  "tracing": [
+    { "pathId": "umriss" },
+    { "pathId": "rugflosse" },
+    { "pathId": "schwanz" },
+    { "pathId": "brustflosse" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "delfin", "pivot": [320, 335], "durationMs": 2400, "sound": "water"
+  }
+}

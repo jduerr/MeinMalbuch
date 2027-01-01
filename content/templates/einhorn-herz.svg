@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="einhorn-herz">
+    <path id="herz" d="M320 430 Q160 320 160 210 Q160 130 235 130 Q295 130 320 190 Q345 130 405 130 Q480 130 480 210 Q480 320 320 430 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="horn" d="M320 190 L306 112 L334 112 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="horn-spirale" d="M313 140 L327 140 M316 160 L324 160"
+          fill="none" stroke="#293958" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path id="funkel-1" d="M120 150 L127 168 L145 175 L127 182 L120 200 L113 182 L95 175 L113 168 Z"
+        fill="#E9C46A"/>
+  <path id="funkel-2" d="M520 250 L526 265 L541 271 L526 277 L520 292 L514 277 L499 271 L514 265 Z"
+        fill="#E9C46A"/>
+  <path id="funkel-3" d="M480 90 L485 103 L498 108 L485 113 L480 126 L475 113 L462 108 L475 103 Z"
+        fill="#F4A7B9"/>
+</svg>

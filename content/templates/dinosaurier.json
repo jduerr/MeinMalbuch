@@ -3,7 +3,7 @@
   "id": "dinosaurier",
   "revision": 1,
   "title": { "de": "Dinosaurier" },
-  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "category": { "id": "dinos", "label": { "de": "Dinos" } },
   "order": 60,
   "difficulty": 2,
   "regions": [

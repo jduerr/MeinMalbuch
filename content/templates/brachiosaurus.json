@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "brachiosaurus",
+  "revision": 1,
+  "title": { "de": "Brachiosaurus" },
+  "category": { "id": "dinos", "label": { "de": "Dinos" } },
+  "order": 240,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "bein-1", "label": { "de": "Bein 1" } },
+    { "pathId": "bein-2", "label": { "de": "Bein 2" } },
+    { "pathId": "bein-3", "label": { "de": "Bein 3" } },
+    { "pathId": "bein-4", "label": { "de": "Bein 4" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "bein-1" },
+    { "pathId": "bein-2" },
+    { "pathId": "bein-3" },
+    { "pathId": "bein-4" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "brachiosaurus", "pivot": [320, 452], "durationMs": 2400, "sound": "chime"
+  }
+}

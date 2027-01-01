@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "schmetterling",
+  "revision": 1,
+  "title": { "de": "Schmetterling" },
+  "category": { "id": "tiere", "label": { "de": "Tiere" } },
+  "order": 210,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "fluegel-oben-links", "label": { "de": "Oberer Flügel links" } },
+    { "pathId": "fluegel-oben-rechts", "label": { "de": "Oberer Flügel rechts" } },
+    { "pathId": "fluegel-unten-links", "label": { "de": "Unterer Flügel links" } },
+    { "pathId": "fluegel-unten-rechts", "label": { "de": "Unterer Flügel rechts" } }
+  ],
+  "tracing": [
+    { "pathId": "koerper" },
+    { "pathId": "fluegel-oben-links" },
+    { "pathId": "fluegel-oben-rechts" },
+    { "pathId": "fluegel-unten-links" },
+    { "pathId": "fluegel-unten-rechts" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "schmetterling", "pivot": [320, 390], "durationMs": 2400, "sound": "chime"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "muellauto",
+  "revision": 1,
+  "title": { "de": "Müllauto" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 270,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "aufbau", "label": { "de": "Aufbau" } },
+    { "pathId": "kabine", "label": { "de": "Kabine" } },
+    { "pathId": "rad-1", "label": { "de": "Rad 1" } },
+    { "pathId": "rad-2", "label": { "de": "Rad 2" } },
+    { "pathId": "rad-3", "label": { "de": "Rad 3" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-aufbau" },
+    { "pathId": "rad-1" },
+    { "pathId": "rad-2" },
+    { "pathId": "rad-3" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "muellauto", "pivot": [320, 456], "durationMs": 2400, "sound": "chime"
+  }
+}

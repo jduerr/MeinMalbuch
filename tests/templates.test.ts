@@ -12,10 +12,10 @@ const boundaries = read('tests/fixtures/grenzen.svg');
 const regions = read('tests/fixtures/grenzen.json');
 
 describe('Vorlagenvertrag A1/A9', () => {
-  it('findet die sechs Originale deterministisch und baut die Vorschauen', () => {
+  it('findet alle Vorlagen deterministisch und baut die Vorschauen', () => {
     const first = buildCatalog();
     expect(first.catalog.diagnostics).toEqual([]);
-    expect(first.catalog.entries).toHaveLength(6);
+    expect(first.catalog.entries).toHaveLength(43);
     expect(first.catalog.entries[0]).toMatchObject({ id: 'segelboot', tracing: true });
     expect(first.catalog.entries.every(entry => entry.tracing && first.assets.get(entry.preview)?.startsWith('<svg'))).toBe(true);
     expect(buildCatalog().catalog).toEqual(first.catalog);

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "bagger",
+  "revision": 1,
+  "title": { "de": "Bagger" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 280,
+  "difficulty": 3,
+  "regions": [
+    { "pathId": "karosserie", "label": { "de": "Karosserie" } },
+    { "pathId": "kabine", "label": { "de": "Kabine" } },
+    { "pathId": "raupen", "label": { "de": "Raupen" } },
+    { "pathId": "arm", "label": { "de": "Arm" } },
+    { "pathId": "schaufel", "label": { "de": "Schaufel" } }
+  ],
+  "tracing": [
+    { "pathId": "karosserie" },
+    { "pathId": "hilfe-kabine" },
+    { "pathId": "raupen" },
+    { "pathId": "arm" },
+    { "pathId": "schaufel" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "bagger", "pivot": [320, 452], "durationMs": 2400, "sound": "chime"
+  }
+}

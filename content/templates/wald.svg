@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="wald">
+    <path id="krone-links" d="M150 200 L200 280 L175 280 L215 345 L188 345 L222 400 L78 400 L112 345 L85 345 L125 280 L100 280 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="stamm-links" d="M132 400 L132 448 L168 448 L168 400 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="krone-mitte" d="M320 120 L380 220 L350 220 L400 300 L365 300 L410 370 L230 370 L275 300 L240 300 L290 220 L260 220 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="stamm-mitte" d="M300 370 L300 430 L340 430 L340 370 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="krone-rechts" d="M490 200 L540 280 L515 280 L555 345 L528 345 L562 400 L418 400 L452 345 L425 345 L465 280 L440 280 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="stamm-rechts" d="M472 400 L472 448 L508 448 L508 400 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="schmuck" d="M150 250 L150 250.5 M320 180 L320 180.5 M490 250 L490 250.5 M320 260 L320 260.5 M280 330 L280 330.5 M360 330 L360 330.5"
+          fill="none" stroke="#E9C46A" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path id="hilfe-boden" d="M60 470 Q200 458 320 468 Q450 478 580 464"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

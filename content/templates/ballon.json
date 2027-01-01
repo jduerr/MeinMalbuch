@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ballon",
+  "revision": 1,
+  "title": { "de": "Ballon" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 330,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "huelle", "label": { "de": "Hülle" } },
+    { "pathId": "korb", "label": { "de": "Korb" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-huelle" },
+    { "pathId": "korb" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "ballon", "pivot": [320, 472], "durationMs": 2400, "sound": "chime"
+  }
+}

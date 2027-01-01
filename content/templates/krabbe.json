@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "krabbe",
+  "revision": 1,
+  "title": { "de": "Krabbe" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 360,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "schere-links", "label": { "de": "Schere links" } },
+    { "pathId": "schere-rechts", "label": { "de": "Schere rechts" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "schere-links" },
+    { "pathId": "schere-rechts" }
+  ],
+  "celebration": {
+    "preset": "rock", "targetId": "krabbe", "pivot": [320, 330], "durationMs": 2400, "sound": "water"
+  }
+}

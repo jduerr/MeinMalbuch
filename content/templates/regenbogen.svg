@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="regenbogen">
+    <path id="bogen-1" d="M40 420 A280 280 0 0 1 600 420 L560 420 A240 240 0 0 0 80 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="bogen-2" d="M80 420 A240 240 0 0 1 560 420 L520 420 A200 200 0 0 0 120 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="bogen-3" d="M120 420 A200 200 0 0 1 520 420 L480 420 A160 160 0 0 0 160 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="bogen-4" d="M160 420 A160 160 0 0 1 480 420 L440 420 A120 120 0 0 0 200 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="bogen-5" d="M200 420 A120 120 0 0 1 440 420 L400 420 A80 80 0 0 0 240 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="wolke-links" d="M40 458 Q15 458 15 434 Q15 412 40 410 Q45 386 72 386 Q88 366 114 376 Q140 366 152 390 Q178 392 178 420 Q178 458 150 458 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="wolke-rechts" d="M600 458 Q625 458 625 434 Q625 412 600 410 Q595 386 568 386 Q552 366 526 376 Q500 366 488 390 Q462 392 462 420 Q462 458 490 458 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+  <path id="wiese" d="M58 490 L582 490"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

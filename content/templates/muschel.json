@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "muschel",
+  "revision": 1,
+  "title": { "de": "Muschel" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 140,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "schale", "label": { "de": "Schale" } },
+    { "pathId": "scharnier", "label": { "de": "Scharnier" } }
+  ],
+  "tracing": [
+    { "pathId": "schale" },
+    { "pathId": "scharnier" }
+  ],
+  "celebration": {
+    "preset": "rock", "targetId": "muschel", "pivot": [320, 425], "durationMs": 2400, "sound": "chime"
+  }
+}

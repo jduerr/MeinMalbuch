@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="pilz">
+    <path id="hut" d="M160 260 Q160 120 320 120 Q480 120 480 260 Q480 280 460 280 L180 280 Q160 280 160 260 Z M226 200 A24 24 0 1 0 274 200 A24 24 0 1 0 226 200 Z M366 190 A24 24 0 1 0 414 190 A24 24 0 1 0 366 190 Z M296 240 A24 24 0 1 0 344 240 A24 24 0 1 0 296 240 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fleck-links" d="M226 200 A24 24 0 1 0 274 200 A24 24 0 1 0 226 200 Z"
+          fill="#FFFFFF"/>
+    <path id="fleck-rechts" d="M366 190 A24 24 0 1 0 414 190 A24 24 0 1 0 366 190 Z"
+          fill="#FFFFFF"/>
+    <path id="fleck-unten" d="M296 240 A24 24 0 1 0 344 240 A24 24 0 1 0 296 240 Z"
+          fill="#FFFFFF"/>
+    <path id="stiel" d="M280 280 L280 420 Q280 440 300 440 L340 440 Q360 440 360 420 L360 280 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="hilfe-hut" d="M160 260 Q160 120 320 120 Q480 120 480 260 Q480 280 460 280 L180 280 Q160 280 160 260 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="wiese" d="M100 460 L540 460"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

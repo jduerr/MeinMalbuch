@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="lkw">
+    <path id="ladung" d="M120 200 L360 200 Q380 200 380 220 L380 380 L120 380 Q100 380 100 360 L100 220 Q100 200 120 200 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kabine" d="M380 380 L380 268 Q380 250 398 250 L462 250 Q480 250 490 266 L528 322 Q536 333 536 346 L536 362 Q536 380 518 380 Z M398 268 L466 268 L492 310 L398 310 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rad-vorne" d="M434 420 A36 36 0 1 0 506 420 A36 36 0 1 0 434 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="rad-hinten-1" d="M134 420 A36 36 0 1 0 206 420 A36 36 0 1 0 134 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="rad-hinten-2" d="M244 420 A36 36 0 1 0 316 420 A36 36 0 1 0 244 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="naben" d="M458 420 A12 12 0 1 0 482 420 A12 12 0 1 0 458 420 Z M158 420 A12 12 0 1 0 182 420 A12 12 0 1 0 158 420 Z M268 420 A12 12 0 1 0 292 420 A12 12 0 1 0 268 420 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="fenster" d="M398 268 L466 268 L492 310 L398 310 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="7" stroke-linejoin="round"/>
+    <path id="ladung-linien" d="M160 200 L160 380 M220 200 L220 380 M280 200 L280 380 M340 200 L340 380"
+          fill="none" stroke="#55B9DD" stroke-width="5" stroke-linecap="round"/>
+    <path id="hilfe-kabine" d="M380 380 L380 268 Q380 250 398 250 L462 250 Q480 250 490 266 L528 322 Q536 333 536 346 L536 362 Q536 380 518 380 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="strasse" d="M60 470 L580 470"
+        fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+</svg>

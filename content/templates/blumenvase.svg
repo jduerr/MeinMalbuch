@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="blumenvase">
+    <path id="vase" d="M270 290 Q250 330 258 380 Q266 435 320 440 Q374 435 382 380 Q390 330 370 290 Q345 278 320 278 Q295 278 270 290 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="blume-links" d="M215 180 A35 35 0 1 0 285 180 A35 35 0 1 0 215 180 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="blume-mitte" d="M282 130 A38 38 0 1 0 358 130 A38 38 0 1 0 282 130 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="blume-rechts" d="M358 190 A32 32 0 1 0 422 190 A32 32 0 1 0 358 190 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="stengel" d="M250 215 Q262 250 288 282 M320 168 L320 278 M390 222 Q376 252 354 280"
+          fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+    <path id="blaetter" d="M262 240 Q240 232 232 248 Q248 260 264 250 M372 246 Q394 238 402 254 Q386 266 370 256"
+          fill="#FFFFFF" stroke="#3E9B4F" stroke-width="6" stroke-linejoin="round"/>
+    <path id="vase-muster" d="M262 330 Q320 352 378 330 M270 380 Q320 400 370 380"
+          fill="none" stroke="#55B9DD" stroke-width="6" stroke-linecap="round"/>
+    <path id="blumenkerne" d="M238 180 A12 12 0 1 0 262 180 A12 12 0 1 0 238 180 Z M310 130 A12 12 0 1 0 334 130 A12 12 0 1 0 310 130 Z M380 190 A10 10 0 1 0 400 190 A10 10 0 1 0 380 190 Z"
+          fill="#E9C46A" stroke="#293958" stroke-width="4"/>
+  </g>
+  <path id="wiese" d="M60 460 L580 460"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

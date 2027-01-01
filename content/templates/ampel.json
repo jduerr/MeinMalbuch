@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "ampel",
+  "revision": 1,
+  "title": { "de": "Ampel" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 100,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "gehause", "label": { "de": "Gehäuse" } },
+    { "pathId": "licht-rot", "label": { "de": "Rotes Licht" } },
+    { "pathId": "licht-gelb", "label": { "de": "Gelbes Licht" } },
+    { "pathId": "licht-gruen", "label": { "de": "Grünes Licht" } },
+    { "pathId": "mast", "label": { "de": "Mast" } },
+    { "pathId": "fuss", "label": { "de": "Fuß" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-gehause" },
+    { "pathId": "licht-rot" },
+    { "pathId": "licht-gelb" },
+    { "pathId": "licht-gruen" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "ampel", "pivot": [320, 496], "durationMs": 2400, "sound": "chime"
+  }
+}

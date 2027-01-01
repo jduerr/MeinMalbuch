@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="vogel">
+    <path id="koerper" d="M170 330 Q170 230 270 215 Q295 165 355 170 Q410 178 415 235 Q418 290 380 320 Q395 370 350 395 Q280 430 215 395 Q175 372 170 330 Z M340 230 A10 10 0 1 0 360 230 A10 10 0 1 0 340 230 Z M250 280 Q300 250 350 280 Q330 330 270 330 Q245 310 250 280 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fluegel" d="M250 280 Q300 250 350 280 Q330 330 270 330 Q245 310 250 280 Z"
+          fill="#FFFFFF"/>
+    <path id="auge" d="M340 230 A10 10 0 1 0 360 230 A10 10 0 1 0 340 230 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupille" d="M346 231 A4 4 0 1 0 354 231 A4 4 0 1 0 346 231 Z" fill="#293958"/>
+    <path id="schnabel" d="M418 222 L475 242 L415 264 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="schwanz" d="M170 330 L85 300 L95 365 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="beine" d="M280 405 L280 458 M330 405 L330 458 M266 458 L294 458 M316 458 L344 458"
+          fill="none" stroke="#E76F51" stroke-width="7" stroke-linecap="round"/>
+    <path id="hilfe-koerper" d="M170 330 Q170 230 270 215 Q295 165 355 170 Q410 178 415 235 Q418 290 380 320 Q395 370 350 395 Q280 430 215 395 Q175 372 170 330 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="ast" d="M100 468 L540 468"
+        fill="none" stroke="#915B3D" stroke-width="10" stroke-linecap="round"/>
+</svg>

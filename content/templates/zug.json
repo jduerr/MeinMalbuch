@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "zug",
+  "revision": 1,
+  "title": { "de": "Zug" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 70,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "kessel", "label": { "de": "Kessel" } },
+    { "pathId": "kabine", "label": { "de": "Kabine" } },
+    { "pathId": "kamin", "label": { "de": "Schornstein" } },
+    { "pathId": "kuppel", "label": { "de": "Kuppel" } },
+    { "pathId": "rad-vorn", "label": { "de": "Vorderrad" } },
+    { "pathId": "rad-mitte", "label": { "de": "Mittleres Rad" } },
+    { "pathId": "rad-hinten", "label": { "de": "Hinterrad" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-kessel" },
+    { "pathId": "hilfe-kabine" },
+    { "pathId": "kamin" },
+    { "pathId": "felge-vorn" },
+    { "pathId": "felge-mitte" },
+    { "pathId": "felge-hinten" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "zug", "pivot": [320, 456], "durationMs": 2400, "sound": "chime"
+  }
+}

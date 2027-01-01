@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "flugzeug",
+  "revision": 1,
+  "title": { "de": "Flugzeug" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 310,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "rumpf", "label": { "de": "Rumpf" } },
+    { "pathId": "fluegel", "label": { "de": "Flügel" } },
+    { "pathId": "leitwerk", "label": { "de": "Leitwerk" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-rumpf" },
+    { "pathId": "fluegel" },
+    { "pathId": "leitwerk" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "flugzeug", "pivot": [320, 300], "durationMs": 2400, "sound": "chime"
+  }
+}

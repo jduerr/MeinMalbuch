@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "doppeldecker",
+  "revision": 1,
+  "title": { "de": "Doppeldecker" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 320,
+  "difficulty": 3,
+  "regions": [
+    { "pathId": "rumpf", "label": { "de": "Rumpf" } },
+    { "pathId": "obere-fluegel", "label": { "de": "Oberer Flügel" } },
+    { "pathId": "untere-fluegel", "label": { "de": "Unterer Flügel" } },
+    { "pathId": "leitwerk", "label": { "de": "Leitwerk" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-rumpf" },
+    { "pathId": "obere-fluegel" },
+    { "pathId": "untere-fluegel" },
+    { "pathId": "leitwerk" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "doppeldecker", "pivot": [320, 350], "durationMs": 2400, "sound": "chime"
+  }
+}

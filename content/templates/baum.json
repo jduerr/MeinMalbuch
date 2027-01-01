@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "baum",
+  "revision": 1,
+  "title": { "de": "Baum" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 150,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "krone", "label": { "de": "Krone" } },
+    { "pathId": "stamm", "label": { "de": "Stamm" } }
+  ],
+  "tracing": [
+    { "pathId": "krone" },
+    { "pathId": "stamm" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "baum", "pivot": [320, 470], "durationMs": 2400, "sound": "chime"
+  }
+}

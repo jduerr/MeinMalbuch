@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="schmetterling">
+    <path id="fluegel-oben-links" d="M291 232 Q220 150 140 170 Q80 185 95 250 Q110 305 190 300 Q253 296 291 266 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fluegel-oben-rechts" d="M349 232 Q420 150 500 170 Q560 185 545 250 Q530 305 450 300 Q387 296 349 266 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fluegel-unten-links" d="M290 285 Q230 310 190 360 Q165 400 210 415 Q260 425 285 380 Q295 350 290 310 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fluegel-unten-rechts" d="M350 285 Q410 310 450 360 Q475 400 430 415 Q380 425 355 380 Q345 350 350 310 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="koerper" d="M320 160 Q340 160 340 185 Q340 200 332 210 Q348 245 348 300 Q348 370 320 390 Q292 370 292 300 Q292 245 308 210 Q300 200 300 185 Q300 160 320 160 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="augen" d="M308 185 A4 4 0 1 0 316 185 A4 4 0 1 0 308 185 Z M324 185 A4 4 0 1 0 332 185 A4 4 0 1 0 324 185 Z"
+          fill="#293958"/>
+    <path id="fuehler" d="M310 162 Q295 130 275 115 M330 162 Q345 130 365 115"
+          fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="fuehler-kugeln" d="M269 115 A6 6 0 1 0 281 115 A6 6 0 1 0 269 115 Z M359 115 A6 6 0 1 0 371 115 A6 6 0 1 0 359 115 Z"
+          fill="#293958"/>
+  </g>
+</svg>

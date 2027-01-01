@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="krabbe">
+    <path id="koerper" d="M200 260 Q200 200 320 200 Q440 200 440 260 Q440 330 320 330 Q200 330 200 260 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="schere-links" d="M196 252 L152 252 Q114 252 108 214 Q102 178 134 166 L160 198 L168 150 Q196 152 196 190 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="schere-rechts" d="M444 252 L488 252 Q526 252 532 214 Q538 178 506 166 L480 198 L472 150 Q444 152 444 190 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="arme" d="M200 245 L196 240 M440 245 L444 240"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="auge-stiele" d="M285 200 L285 172 M355 200 L355 172"
+          fill="none" stroke="#293958" stroke-width="7" stroke-linecap="round"/>
+    <path id="augen" d="M273 160 A12 12 0 1 0 297 160 A12 12 0 1 0 273 160 Z M343 160 A12 12 0 1 0 367 160 A12 12 0 1 0 343 160 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="6"/>
+    <path id="pupillen" d="M281 161 A4 4 0 1 0 289 161 A4 4 0 1 0 281 161 Z M351 161 A4 4 0 1 0 359 161 A4 4 0 1 0 351 161 Z"
+          fill="#293958"/>
+    <path id="beine" d="M240 328 L212 382 M282 332 L266 392 M358 332 L374 392 M400 328 L428 382"
+          fill="none" stroke="#293958" stroke-width="7" stroke-linecap="round"/>
+    <path id="laecheln" d="M290 280 Q320 300 350 280" fill="none" stroke="#293958" stroke-width="6" stroke-linecap="round"/>
+    <path id="hilfe-koerper" d="M200 260 Q200 200 320 200 Q440 200 440 260 Q440 330 320 330 Q200 330 200 260 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="hilfe-boden" d="M60 440 Q200 425 320 438 Q450 450 580 432"
+        fill="none" stroke="#55B9DD" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="flugzeug">
+    <path id="rumpf" d="M90 260 Q95 222 150 220 L520 220 Q555 224 570 250 Q576 262 570 272 Q550 296 500 300 L150 300 Q95 298 90 260 Z M179 258 A11 11 0 1 0 201 258 A11 11 0 1 0 179 258 Z M229 258 A11 11 0 1 0 251 258 A11 11 0 1 0 229 258 Z M279 258 A11 11 0 1 0 301 258 A11 11 0 1 0 279 258 Z M490 234 L536 234 L546 254 L490 254 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fluegel" d="M240 220 L410 220 L350 110 Q325 95 300 110 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="leitwerk" d="M470 220 L540 130 Q550 118 558 132 L540 220 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fenster" d="M179 258 A11 11 0 1 0 201 258 A11 11 0 1 0 179 258 Z M229 258 A11 11 0 1 0 251 258 A11 11 0 1 0 229 258 Z M279 258 A11 11 0 1 0 301 258 A11 11 0 1 0 279 258 Z M490 234 L536 234 L546 254 L490 254 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6" stroke-linejoin="round"/>
+    <path id="propeller" d="M96 240 Q70 250 70 262 Q70 274 96 284 M90 262 L52 262"
+          fill="none" stroke="#55B9DD" stroke-width="7" stroke-linecap="round"/>
+    <path id="hilfe-rumpf" d="M90 260 Q95 222 150 220 L520 220 Q555 224 570 250 Q576 262 570 272 Q550 296 500 300 L150 300 Q95 298 90 260 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="wolke-1" d="M480 400 Q480 380 500 380 Q505 362 525 366 Q545 370 543 386 Q560 388 558 402 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="wolke-2" d="M110 420 Q110 400 130 400 Q135 382 155 386 Q175 390 173 406 Q190 408 188 422 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

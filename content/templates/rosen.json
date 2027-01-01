@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "rosen",
+  "revision": 1,
+  "title": { "de": "Rosen" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 420,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "rose-links", "label": { "de": "Rose links" } },
+    { "pathId": "rose-rechts", "label": { "de": "Rose rechts" } },
+    { "pathId": "blatt-links", "label": { "de": "Blatt links" } },
+    { "pathId": "blatt-rechts", "label": { "de": "Blatt rechts" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-rose-links" },
+    { "pathId": "rose-rechts" },
+    { "pathId": "blatt-links" },
+    { "pathId": "blatt-rechts" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "rosen", "pivot": [320, 400], "durationMs": 2400, "sound": "chime"
+  }
+}

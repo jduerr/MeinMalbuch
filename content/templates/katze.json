@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "katze",
+  "revision": 1,
+  "title": { "de": "Katze" },
+  "category": { "id": "tiere", "label": { "de": "Tiere" } },
+  "order": 180,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "schwanz", "label": { "de": "Schwanz" } },
+    { "pathId": "pfote-links", "label": { "de": "Linke Pfote" } },
+    { "pathId": "pfote-rechts", "label": { "de": "Rechte Pfote" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "schwanz" },
+    { "pathId": "pfote-links" },
+    { "pathId": "pfote-rechts" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "katze", "pivot": [320, 490], "durationMs": 2400, "sound": "chime"
+  }
+}

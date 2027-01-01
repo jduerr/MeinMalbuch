@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "stegosaurus",
+  "revision": 1,
+  "title": { "de": "Stegosaurus" },
+  "category": { "id": "dinos", "label": { "de": "Dinos" } },
+  "order": 220,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "platte-1", "label": { "de": "Platte 1" } },
+    { "pathId": "platte-2", "label": { "de": "Platte 2" } },
+    { "pathId": "platte-3", "label": { "de": "Platte 3" } },
+    { "pathId": "platte-4", "label": { "de": "Platte 4" } },
+    { "pathId": "bein-links", "label": { "de": "Linkes Bein" } },
+    { "pathId": "bein-rechts", "label": { "de": "Rechtes Bein" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "platte-1" },
+    { "pathId": "platte-2" },
+    { "pathId": "platte-3" },
+    { "pathId": "platte-4" },
+    { "pathId": "bein-links" },
+    { "pathId": "bein-rechts" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "stegosaurus", "pivot": [320, 432], "durationMs": 2400, "sound": "chime"
+  }
+}

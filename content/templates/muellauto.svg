@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="muellauto">
+    <path id="aufbau" d="M120 180 L440 180 Q460 180 460 200 L460 360 Q460 380 440 380 L120 380 Q100 380 100 360 L100 200 Q100 180 120 180 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kabine" d="M460 220 L530 220 Q548 220 556 238 L578 290 Q582 300 582 312 L582 360 Q582 380 562 380 L460 380 Z M500 242 L540 242 Q546 242 549 250 L562 286 Q564 292 556 292 L500 292 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rad-1" d="M152 420 A36 36 0 1 0 224 420 A36 36 0 1 0 152 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="rad-2" d="M282 420 A36 36 0 1 0 354 420 A36 36 0 1 0 282 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="rad-3" d="M482 420 A36 36 0 1 0 554 420 A36 36 0 1 0 482 420 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="naben" d="M176 420 A12 12 0 1 0 200 420 A12 12 0 1 0 176 420 Z M306 420 A12 12 0 1 0 330 420 A12 12 0 1 0 306 420 Z M506 420 A12 12 0 1 0 530 420 A12 12 0 1 0 506 420 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="piktogramm" d="M240 230 L300 230 L292 320 L248 320 Z M228 218 L312 218 L312 230 L228 230 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="6" stroke-linejoin="round"/>
+    <path id="hilfe-aufbau" d="M120 180 L440 180 Q460 180 460 200 L460 360 Q460 380 440 380 L120 380 Q100 380 100 360 L100 200 Q100 180 120 180 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="strasse" d="M60 470 L580 470"
+        fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "lkw",
+  "revision": 1,
+  "title": { "de": "LKW" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 290,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "ladung", "label": { "de": "Ladung" } },
+    { "pathId": "kabine", "label": { "de": "Kabine" } },
+    { "pathId": "rad-vorne", "label": { "de": "Vorderes Rad" } },
+    { "pathId": "rad-hinten-1", "label": { "de": "Rad 2" } },
+    { "pathId": "rad-hinten-2", "label": { "de": "Rad 3" } }
+  ],
+  "tracing": [
+    { "pathId": "ladung" },
+    { "pathId": "hilfe-kabine" },
+    { "pathId": "rad-vorne" },
+    { "pathId": "rad-hinten-1" },
+    { "pathId": "rad-hinten-2" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "lkw", "pivot": [320, 456], "durationMs": 2400, "sound": "chime"
+  }
+}

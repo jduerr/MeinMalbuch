@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "einhorn",
+  "revision": 1,
+  "title": { "de": "Einhorn" },
+  "category": { "id": "einhoerner", "label": { "de": "Einhörner" } },
+  "order": 250,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "kopf", "label": { "de": "Kopf" } },
+    { "pathId": "horn", "label": { "de": "Horn" } },
+    { "pathId": "ohr", "label": { "de": "Ohr" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-kopf" },
+    { "pathId": "horn" },
+    { "pathId": "ohr" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "einhorn", "pivot": [320, 372], "durationMs": 2400, "sound": "chime"
+  }
+}

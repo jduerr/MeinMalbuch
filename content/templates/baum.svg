@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="baum">
+    <path id="krone" d="M320 60 Q420 60 450 140 Q520 160 510 240 Q500 320 420 330 Q400 370 360 370 L280 370 Q240 370 220 330 Q140 320 130 240 Q120 160 190 140 Q220 60 320 60 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="stamm" d="M290 370 L290 470 L350 470 L350 370 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="aepfel" d="M250 210 A16 16 0 1 0 282 210 A16 16 0 1 0 250 210 Z M374 190 A16 16 0 1 0 406 190 A16 16 0 1 0 374 190 Z M314 290 A16 16 0 1 0 346 290 A16 16 0 1 0 314 290 Z"
+          fill="#E76F51" stroke="#293958" stroke-width="5"/>
+    <path id="asten" d="M320 350 Q290 310 255 295 M320 310 Q350 280 385 275"
+          fill="none" stroke="#915B3D" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path id="wiese" d="M100 480 L540 480"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

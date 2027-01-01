@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="traktor">
+    <path id="haube" d="M140 300 Q140 280 160 280 L310 280 Q330 280 330 300 L330 360 L140 360 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kabine" d="M330 360 L330 210 Q330 190 350 190 L440 190 Q460 190 460 210 L460 360 Z M350 210 L440 210 L440 280 L350 280 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rad-hinten" d="M340 424 A60 60 0 1 0 460 424 A60 60 0 1 0 340 424 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="rad-vorne" d="M152 412 A48 48 0 1 0 248 412 A48 48 0 1 0 152 412 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="naben" d="M376 424 A24 24 0 1 0 424 424 A24 24 0 1 0 376 424 Z M184 412 A16 16 0 1 0 216 412 A16 16 0 1 0 184 412 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+    <path id="fenster" d="M350 210 L440 210 L440 280 L350 280 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="7" stroke-linejoin="round"/>
+    <path id="auspuff" d="M170 280 L170 226 M158 226 L182 226"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="grill" d="M148 306 L148 348 M164 306 L164 348 M180 306 L180 348"
+          fill="none" stroke="#55B9DD" stroke-width="5" stroke-linecap="round"/>
+    <path id="hilfe-kabine" d="M330 360 L330 210 Q330 190 350 190 L440 190 Q460 190 460 210 L460 360 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="wiese" d="M60 496 L580 496"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

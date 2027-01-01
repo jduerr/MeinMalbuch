@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="qualle">
+    <path id="glocke" d="M185 265 Q180 110 320 110 Q460 110 455 265 Q428 292 401 265 Q374 292 347 265 Q320 292 293 265 Q266 292 239 265 Q212 292 185 265 Z M270 200 A10 10 0 1 0 290 200 A10 10 0 1 0 270 200 Z M350 200 A10 10 0 1 0 370 200 A10 10 0 1 0 350 200 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="blase-1" d="M508 168 A20 20 0 1 0 548 168 A20 20 0 1 0 508 168 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8"/>
+    <path id="blase-2" d="M556 108 A11 11 0 1 0 578 108 A11 11 0 1 0 556 108 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="6"/>
+    <path id="augen" d="M270 200 A10 10 0 1 0 290 200 A10 10 0 1 0 270 200 Z M350 200 A10 10 0 1 0 370 200 A10 10 0 1 0 350 200 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupillen" d="M276 201 A4 4 0 1 0 284 201 A4 4 0 1 0 276 201 Z M356 201 A4 4 0 1 0 364 201 A4 4 0 1 0 356 201 Z"
+          fill="#293958"/>
+    <path id="laecheln" d="M295 238 Q320 256 345 238" fill="none" stroke="#293958" stroke-width="6" stroke-linecap="round"/>
+    <path id="wange" d="M245 228 A7 7 0 1 0 259 228 A7 7 0 1 0 245 228 Z M381 228 A7 7 0 1 0 395 228 A7 7 0 1 0 381 228 Z"
+          fill="#F4A7B9"/>
+    <path id="tentakel" d="M212 282 Q198 330 214 372 Q228 412 208 452 M266 282 Q254 335 270 380 Q284 420 264 458 M320 282 Q308 340 324 385 Q338 425 318 462 M374 282 Q362 335 378 380 Q392 420 372 458 M428 282 Q416 330 432 372 Q446 412 426 452"
+          fill="none" stroke="#B57EDC" stroke-width="6" stroke-linecap="round"/>
+    <path id="hilfe-glocke" d="M185 265 Q180 110 320 110 Q460 110 455 265 Q428 292 401 265 Q374 292 347 265 Q320 292 293 265 Q266 292 239 265 Q212 292 185 265 Z"
+          fill="none" stroke="none"/>
+  </g>
+</svg>

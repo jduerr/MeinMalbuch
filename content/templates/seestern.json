@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "seestern",
+  "revision": 1,
+  "title": { "de": "Seestern" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 120,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Sterncörper" } }
+  ],
+  "tracing": [
+    { "pathId": "umriss" }
+  ],
+  "celebration": {
+    "preset": "rock", "targetId": "seestern", "pivot": [320, 408], "durationMs": 2400, "sound": "water"
+  }
+}

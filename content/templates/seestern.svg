@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="seestern">
+    <path id="koerper" d="M320 100 L366 207 L482 217 L394 294 L420 408 L320 348 L220 408 L246 294 L158 217 L274 207 Z M280 250 A10 10 0 1 0 300 250 A10 10 0 1 0 280 250 Z M340 250 A10 10 0 1 0 360 250 A10 10 0 1 0 340 250 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="umriss" d="M320 100 L366 207 L482 217 L394 294 L420 408 L320 348 L220 408 L246 294 L158 217 L274 207 Z"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge-links" d="M280 250 A10 10 0 1 0 300 250 A10 10 0 1 0 280 250 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="auge-rechts" d="M340 250 A10 10 0 1 0 360 250 A10 10 0 1 0 340 250 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupillen" d="M286 251 A4 4 0 1 0 294 251 A4 4 0 1 0 286 251 Z M346 251 A4 4 0 1 0 354 251 A4 4 0 1 0 346 251 Z"
+          fill="#293958"/>
+    <path id="laecheln" d="M296 292 Q320 312 344 292" fill="none" stroke="#293958" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path id="blasen" d="M520 130 A12 12 0 1 0 544 130 A12 12 0 1 0 520 130 Z M556 88 A8 8 0 1 0 572 88 A8 8 0 1 0 556 88 Z M508 66 A6 6 0 1 0 520 66 A6 6 0 1 0 508 66 Z"
+        fill="none" stroke="#55B9DD" stroke-width="6"/>
+  <path id="sand" d="M100 470 L540 470"
+        fill="none" stroke="#E9C46A" stroke-width="8" stroke-linecap="round"/>
+</svg>

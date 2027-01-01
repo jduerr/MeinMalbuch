@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="brachiosaurus">
+    <path id="koerper" d="M140 130 Q170 118 185 145 Q195 165 210 185 Q240 235 260 262 Q330 250 400 268 Q480 285 530 262 Q570 240 605 200 Q618 215 575 252 Q530 292 490 315 Q505 355 470 375 L300 375 Q255 372 245 335 Q235 300 215 270 Q190 235 175 200 Q160 170 145 160 Q120 152 118 138 Q120 122 140 130 Z M143 142 A7 7 0 1 0 157 142 A7 7 0 1 0 143 142 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-1" d="M302 375 L302 435 Q302 452 318 452 Q334 452 334 435 L334 375 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-2" d="M344 375 L344 435 Q344 452 360 452 Q376 452 376 435 L376 375 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-3" d="M386 375 L386 435 Q386 452 402 452 Q418 452 418 435 L418 375 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-4" d="M428 375 L428 435 Q428 452 444 452 Q460 452 460 435 L460 375 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge" d="M143 142 A7 7 0 1 0 157 142 A7 7 0 1 0 143 142 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="4"/>
+    <path id="pupille" d="M147 143 A3 3 0 1 0 153 143 A3 3 0 1 0 147 143 Z" fill="#293958"/>
+    <path id="laecheln" d="M122 150 Q132 157 145 154" fill="none" stroke="#293958" stroke-width="4" stroke-linecap="round"/>
+    <path id="hilfe-koerper" d="M140 130 Q170 118 185 145 Q195 165 210 185 Q240 235 260 262 Q330 250 400 268 Q480 285 530 262 Q570 240 605 200 Q618 215 575 252 Q530 292 490 315 Q505 355 470 375 L300 375 Q255 372 245 335 Q235 300 215 270 Q190 235 175 200 Q160 170 145 160 Q120 152 118 138 Q120 122 140 130 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="erde" d="M60 465 L580 465"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

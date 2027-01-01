@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="einhorn">
+    <path id="horn" d="M262 207 L232 92 L292 197 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kopf" d="M160 320 Q150 300 165 285 Q185 268 215 262 Q235 225 262 207 L292 197 Q312 187 332 196 Q360 208 368 245 Q375 285 360 320 Q345 355 310 372 Q270 390 230 375 Q190 360 160 320 Z M270 250 A10 10 0 1 0 290 250 A10 10 0 1 0 270 250 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="ohr" d="M332 196 Q340 155 368 148 Q362 178 345 198 Q338 197 332 196 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="horn-spirale" d="M254 170 L273 165 M247 147 L259 143"
+          fill="none" stroke="#293958" stroke-width="4" stroke-linecap="round"/>
+    <path id="maehe" d="M352 210 Q392 222 384 260 Q378 290 348 298 M338 198 Q372 204 368 232"
+          fill="none" stroke="#B57EDC" stroke-width="7" stroke-linecap="round"/>
+    <path id="auge" d="M270 250 A10 10 0 1 0 290 250 A10 10 0 1 0 270 250 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupille" d="M276 251 A4 4 0 1 0 284 251 A4 4 0 1 0 276 251 Z" fill="#293958"/>
+    <path id="nasenloch" d="M176 298 A4 4 0 1 0 184 298 A4 4 0 1 0 176 298 Z" fill="#293958"/>
+    <path id="laecheln" d="M168 330 Q182 340 200 336" fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="hilfe-kopf" d="M160 320 Q150 300 165 285 Q185 268 215 262 Q235 225 262 207 L292 197 Q312 187 332 196 Q360 208 368 245 Q375 285 360 320 Q345 355 310 372 Q270 390 230 375 Q190 360 160 320 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="funkel-1" d="M520 150 L527 168 L545 175 L527 182 L520 200 L513 182 L495 175 L513 168 Z"
+        fill="#E9C46A"/>
+  <path id="funkel-2" d="M95 120 L100 133 L113 138 L100 143 L95 156 L90 143 L77 138 L90 133 Z"
+        fill="#F4A7B9"/>
+</svg>

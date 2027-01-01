@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "bus",
+  "revision": 1,
+  "title": { "de": "Bus" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 80,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "karosserie", "label": { "de": "Karosserie" } },
+    { "pathId": "rad-vorn", "label": { "de": "Vorderrad" } },
+    { "pathId": "rad-hinten", "label": { "de": "Hinterrad" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-karosserie" },
+    { "pathId": "kreis-vorn" },
+    { "pathId": "kreis-hinten" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "bus", "pivot": [320, 416], "durationMs": 2400, "sound": "chime"
+  }
+}

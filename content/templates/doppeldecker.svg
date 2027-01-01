@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="doppeldecker">
+    <path id="rumpf" d="M110 262 Q110 232 150 230 L520 230 Q550 236 562 258 Q566 266 560 274 Q540 296 500 298 L150 298 Q110 296 110 262 Z M159 264 A11 11 0 1 0 181 264 A11 11 0 1 0 159 264 Z M204 264 A11 11 0 1 0 226 264 A11 11 0 1 0 204 264 Z M470 244 L505 244 L515 262 L470 262 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="obere-fluegel" d="M220 230 L440 230 L440 190 Q440 178 425 178 L235 178 Q220 178 220 190 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="untere-fluegel" d="M220 298 L440 298 L440 338 Q440 350 425 350 L235 350 Q220 350 220 338 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="leitwerk" d="M470 230 L525 160 Q535 148 542 162 L520 230 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="fenster" d="M159 264 A11 11 0 1 0 181 264 A11 11 0 1 0 159 264 Z M204 264 A11 11 0 1 0 226 264 A11 11 0 1 0 204 264 Z M470 244 L505 244 L515 262 L470 262 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6" stroke-linejoin="round"/>
+    <path id="propeller" d="M116 242 Q90 252 90 264 Q90 276 116 286 M110 264 L72 264"
+          fill="none" stroke="#55B9DD" stroke-width="7" stroke-linecap="round"/>
+    <path id="rippen" d="M280 182 L280 226 M340 182 L340 226 M400 182 L400 226"
+          fill="none" stroke="#55B9DD" stroke-width="5" stroke-linecap="round"/>
+    <path id="hilfe-rumpf" d="M110 262 Q110 232 150 230 L520 230 Q550 236 562 258 Q566 266 560 274 Q540 296 500 298 L150 298 Q110 296 110 262 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="wolke" d="M300 430 Q300 410 320 410 Q325 392 345 396 Q365 400 363 416 Q380 418 378 432 Z"
+        fill="none" stroke="#9BD1E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

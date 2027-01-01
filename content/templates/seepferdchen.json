@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "seepferdchen",
+  "revision": 1,
+  "title": { "de": "Seepferdchen" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 340,
+  "difficulty": 3,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "flosse", "label": { "de": "Flosse" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "flosse" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "seepferdchen", "pivot": [240, 430], "durationMs": 2400, "sound": "water"
+  }
+}

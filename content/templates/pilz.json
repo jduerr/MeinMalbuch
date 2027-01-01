@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "pilz",
+  "revision": 1,
+  "title": { "de": "Pilz" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 160,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "hut", "label": { "de": "Hut" } },
+    { "pathId": "fleck-links", "label": { "de": "Fleck links" } },
+    { "pathId": "fleck-rechts", "label": { "de": "Fleck rechts" } },
+    { "pathId": "fleck-unten", "label": { "de": "Fleck unten" } },
+    { "pathId": "stiel", "label": { "de": "Stiel" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-hut" },
+    { "pathId": "fleck-links" },
+    { "pathId": "fleck-rechts" },
+    { "pathId": "fleck-unten" },
+    { "pathId": "stiel" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "pilz", "pivot": [320, 440], "durationMs": 2400, "sound": "chime"
+  }
+}

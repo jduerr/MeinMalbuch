@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="muschel">
+    <path id="schale" d="M320 150 Q470 175 512 340 Q522 400 462 400 L178 400 Q118 400 128 340 Q170 175 320 150 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="scharnier" d="M270 400 L370 400 L360 425 L280 425 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rippen" d="M320 396 L320 156 M320 396 Q255 320 222 205 M320 396 Q385 320 418 205 M320 396 Q190 360 140 345 M320 396 Q450 360 500 345"
+          fill="none" stroke="#55B9DD" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path id="sand" d="M100 460 L540 460"
+        fill="none" stroke="#E9C46A" stroke-width="8" stroke-linecap="round"/>
+</svg>

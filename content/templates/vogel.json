@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "vogel",
+  "revision": 1,
+  "title": { "de": "Vogel" },
+  "category": { "id": "tiere", "label": { "de": "Tiere" } },
+  "order": 190,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "fluegel", "label": { "de": "Flügel" } },
+    { "pathId": "schnabel", "label": { "de": "Schnabel" } },
+    { "pathId": "schwanz", "label": { "de": "Schwanz" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "fluegel" },
+    { "pathId": "schnabel" },
+    { "pathId": "schwanz" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "vogel", "pivot": [300, 458], "durationMs": 2400, "sound": "chime"
+  }
+}

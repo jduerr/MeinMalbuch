@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "trachodon",
+  "revision": 1,
+  "title": { "de": "Trachodon" },
+  "category": { "id": "dinos", "label": { "de": "Dinos" } },
+  "order": 230,
+  "difficulty": 3,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "bein-links", "label": { "de": "Linkes Bein" } },
+    { "pathId": "bein-rechts", "label": { "de": "Rechtes Bein" } }
+  ],
+  "tracing": [
+    { "pathId": "hilfe-koerper" },
+    { "pathId": "bein-links" },
+    { "pathId": "bein-rechts" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "trachodon", "pivot": [320, 462], "durationMs": 2400, "sound": "chime"
+  }
+}

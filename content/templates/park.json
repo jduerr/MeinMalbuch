@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "park",
+  "revision": 1,
+  "title": { "de": "Park mit Spielplatz" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 390,
+  "difficulty": 3,
+  "regions": [
+    { "pathId": "wippe", "label": { "de": "Wippe" } },
+    { "pathId": "wippe-fuss", "label": { "de": "Wippenfuß" } },
+    { "pathId": "rutsche", "label": { "de": "Rutsche" } },
+    { "pathId": "sandkiste", "label": { "de": "Sandkiste" } },
+    { "pathId": "baum", "label": { "de": "Baumkrone" } },
+    { "pathId": "baum-stamm", "label": { "de": "Baumstamm" } },
+    { "pathId": "sonne", "label": { "de": "Sonne" } }
+  ],
+  "tracing": [
+    { "pathId": "wippe" },
+    { "pathId": "wippe-fuss" },
+    { "pathId": "rutsche" },
+    { "pathId": "sandkiste" },
+    { "pathId": "baum" },
+    { "pathId": "baum-stamm" },
+    { "pathId": "sonne" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "park", "pivot": [320, 420], "durationMs": 2400, "sound": "chime"
+  }
+}

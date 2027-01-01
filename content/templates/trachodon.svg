@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="trachodon">
+    <path id="koerper" d="M45 205 Q42 185 65 180 Q95 175 125 185 Q145 150 190 142 Q235 138 252 178 Q262 215 295 240 Q380 235 450 268 Q530 242 598 172 Q612 188 558 252 Q518 305 492 330 Q498 365 462 385 L285 385 Q240 380 228 330 Q216 282 186 252 Q160 232 130 228 Q95 224 78 226 Q50 228 45 205 Z M141 195 A9 9 0 1 0 159 195 A9 9 0 1 0 141 195 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-links" d="M300 385 L300 445 Q300 462 320 462 Q340 462 340 445 L340 385 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-rechts" d="M395 385 L395 445 Q395 462 415 462 Q435 462 435 445 L435 385 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="arm" d="M245 320 L215 365"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="auge" d="M141 195 A9 9 0 1 0 159 195 A9 9 0 1 0 141 195 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupille" d="M146 196 A4 4 0 1 0 154 196 A4 4 0 1 0 146 196 Z" fill="#293958"/>
+    <path id="laecheln" d="M58 214 Q70 221 86 219" fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="hilfe-koerper" d="M45 205 Q42 185 65 180 Q95 175 125 185 Q145 150 190 142 Q235 138 252 178 Q262 215 295 240 Q380 235 450 268 Q530 242 598 172 Q612 188 558 252 Q518 305 492 330 Q498 365 462 385 L285 385 Q240 380 228 330 Q216 282 186 252 Q160 232 130 228 Q95 224 78 226 Q50 228 45 205 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="erde" d="M60 475 L580 475"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

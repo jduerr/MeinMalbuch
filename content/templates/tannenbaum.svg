@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="tannenbaum">
+    <path id="baum" d="M320 150 L400 270 L365 270 L430 370 L390 370 L460 470 L180 470 L250 370 L210 370 L275 270 L240 270 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="stamm" d="M295 470 L295 500 L345 500 L345 470 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="stern" d="M320 58 L332 88 L364 90 L339 110 L347 140 L320 122 L293 140 L301 110 L276 90 L308 88 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="8" stroke-linejoin="round"/>
+    <path id="kugeln" d="M296 320 A11 11 0 1 0 318 320 A11 11 0 1 0 296 320 Z M352 356 A11 11 0 1 0 374 356 A11 11 0 1 0 352 356 Z M272 420 A11 11 0 1 0 294 420 A11 11 0 1 0 272 420 Z M368 428 A11 11 0 1 0 390 428 A11 11 0 1 0 368 428 Z"
+          fill="#F4A7B9" stroke="#293958" stroke-width="5"/>
+    <path id="lichter" d="M330 240 A6 6 0 1 0 342 240 A6 6 0 1 0 330 240 Z M300 280 A6 6 0 1 0 312 280 A6 6 0 1 0 300 280 Z M352 300 A6 6 0 1 0 364 300 A6 6 0 1 0 352 300 Z M248 440 A6 6 0 1 0 260 440 A6 6 0 1 0 248 440 Z M320 448 A6 6 0 1 0 332 448 A6 6 0 1 0 320 448 Z M400 448 A6 6 0 1 0 412 448 A6 6 0 1 0 400 448 Z"
+          fill="#E9C46A"/>
+    <path id="girlande" d="M285 295 Q320 315 355 295 M255 385 Q320 415 385 385 M225 452 Q320 485 415 452"
+          fill="none" stroke="#55B9DD" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

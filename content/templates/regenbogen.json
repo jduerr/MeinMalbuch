@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "regenbogen",
+  "revision": 1,
+  "title": { "de": "Regenbogen" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 170,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "bogen-1", "label": { "de": "Roter Bogen" } },
+    { "pathId": "bogen-2", "label": { "de": "Oranger Bogen" } },
+    { "pathId": "bogen-3", "label": { "de": "Gelber Bogen" } },
+    { "pathId": "bogen-4", "label": { "de": "Grüner Bogen" } },
+    { "pathId": "bogen-5", "label": { "de": "Blauer Bogen" } }
+  ],
+  "tracing": [
+    { "pathId": "bogen-1" },
+    { "pathId": "bogen-2" },
+    { "pathId": "bogen-3" },
+    { "pathId": "bogen-4" },
+    { "pathId": "bogen-5" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "regenbogen", "pivot": [320, 458], "durationMs": 2400, "sound": "chime"
+  }
+}

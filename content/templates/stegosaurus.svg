@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="stegosaurus">
+    <path id="koerper" d="M90 250 Q80 210 120 205 Q160 200 165 240 Q172 275 200 285 Q225 262 250 260 L450 260 Q500 262 540 230 Q590 195 610 150 Q625 160 590 220 Q560 265 520 300 Q525 340 490 355 L240 355 Q200 350 190 310 Q178 278 150 272 Q110 265 90 250 Z M117 232 A8 8 0 1 0 133 232 A8 8 0 1 0 117 232 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="platte-1" d="M250 260 L275 215 L300 260 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="platte-2" d="M300 260 L325 200 L350 260 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="platte-3" d="M350 260 L375 200 L400 260 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="platte-4" d="M400 260 L425 215 L450 260 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-links" d="M280 355 L280 415 Q280 432 300 432 Q320 432 320 415 L320 355 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-rechts" d="M380 355 L380 415 Q380 432 400 432 Q420 432 420 415 L420 355 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge" d="M117 232 A8 8 0 1 0 133 232 A8 8 0 1 0 117 232 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="5"/>
+    <path id="pupille" d="M121 233 A4 4 0 1 0 129 233 A4 4 0 1 0 121 233 Z" fill="#293958"/>
+    <path id="laecheln" d="M96 246 Q106 253 119 251" fill="none" stroke="#293958" stroke-width="5" stroke-linecap="round"/>
+    <path id="dornen" d="M580 210 L612 190 M592 238 L626 224"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="hilfe-koerper" d="M90 250 Q80 210 120 205 Q160 200 165 240 Q172 275 200 285 Q225 262 250 260 L450 260 Q500 262 540 230 Q590 195 610 150 Q625 160 590 220 Q560 265 520 300 Q525 340 490 355 L240 355 Q200 350 190 310 Q178 278 150 272 Q110 265 90 250 Z"
+          fill="none" stroke="none"/>
+  </g>
+  <path id="erde" d="M60 445 L580 445"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>
