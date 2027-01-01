@@ -56,7 +56,7 @@ export function Parents({ drawings, selected, close, remove, update, activate, f
     {fault && <p className="notice" role="status">{fault}</p>}
     {update && <button className="action" disabled={busy} onClick={async () => {
       setBusy(true);
-      if (!await activate()) setNotice('Das Update wartet, bis alle Bilder gespeichert sind.');
+      if (!await activate()) setNotice('Das Update konnte nicht gestartet werden. Bitte später erneut versuchen.');
       setBusy(false);
     }}><Icon name="download" /> Neues Offline-Paket laden</button>}
     {notice && <p role="status">{notice}</p>}

@@ -72,6 +72,10 @@ export function content(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker
         .replace('/* PACKAGE_FILES */ []', JSON.stringify(files))
         .replace("/* PACKAGE_VERSION */ ''", JSON.stringify(version)) });
+      // Deliberately not part of the offline package: the app compares it against
+      // the installed package to notice updates even when the browser's own
+      // service worker update check misses the new sw.js (e.g. iOS Safari).
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version }) });
     },
   };
 }

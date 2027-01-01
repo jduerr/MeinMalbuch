@@ -180,8 +180,7 @@ export function App() {
   async function update() {
     if (current.current && !await library.save(current.current, true)) return false;
     if (library.hasUnsaved()) return false;
-    offline.activate();
-    return true;
+    return offline.activate();
   }
 
   const tracing = drawing && isTracing(drawing);

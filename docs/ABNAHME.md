@@ -16,6 +16,7 @@
 | A-10 | Produktionsbuild offline nach Tab-Neustart, Halbfertiges öffnen, unbekanntes Motiv auswählen, nachzeichnen, malen, abschließen und wieder öffnen. |
 | A-11 | Am Test-Host unter `/atelier/` Paketdatei verfälschen; alter Build bleibt konsistent. Anschließend vollständiges Update, Revision 2 und Birne auch offline; alter Entwurf verwendet weiter Revision 1. Dieser Test läuft einmal in Chromium. |
 | A-12 | Stumm mit reduzierter Bewegung, Wiederholen/Weitermalen/Neues Bild, Elternschutz mit Löschvorschau, keine Drittanfragen. |
+| A-13 | Update trotz fest gecachter veralteter `sw.js` über `version.json` und hash-basierte Skript-URL; kein zweites Paket im Hintergrund. Einmal in Chromium. |
 | Zusätzlich | Fehlgeschlagene Speichertransaktion mit erhaltener RAM-Zeichnung und PNG-Vorschau; goldbemalter schaukelnder Rumpf bei pixelidentischer Wasserlinie; 14 Unit-Tests für Schema, Koordinaten, Fortschritt, Verlauf und Datenmigration. |
 
 Der Assistent `templates:init` wurde mit der Birne auf korrekte Pfadauswahl und Schutz existierender Metadaten geprüft. Im laufenden Vorlagenstudio wurde die Birne durch Hinzufügen des Dateipaars sichtbar, nach Entfernung eines Partners ausgeblendet und die unvollständige Vorlage diagnostiziert.
@@ -29,6 +30,12 @@ Im erweiterten Stand bestanden **43 Browserläufe** in Chromium, Firefox und Web
 - Linux-Desktop, Ubuntu 26.04, Intel Core i9-14900K, Chromium 148.0.7778.96 (Playwright headless), emuliert 1024 × 768 CSS-Pixel bei DPR 2.
 - Produktionsbuild, breitester Goldpinsel auf dem Bootsrumpf. 30,4 s, 65 Gesten und 1.755 beobachtete Pointerbewegungen.
 - Pointer-Handler bis zum `requestAnimationFrame`-Callback nach dem Zeichenhandler: Median **3,3 ms**, 95. Perzentil **4,4 ms**, Maximum **7,5 ms** in diesem Lauf. Das ist keine Messung der tatsächlichen Bildschirmausgabe. Die Formbegrenzung wurde unabhängig davon per Pixeltest geprüft.
+
+## Erweiterung: Zuverlässige Updates installierter Apps
+
+Installierte Apps fanden neue Pakete nicht zuverlässig, wenn der Browser beim Update-Check eine veraltete `sw.js`-Kopie aus dem eigenen HTTP-Cache bediente. Der Client vergleicht deshalb bei jedem Start, bei Rückkehr ins sichtbare Fenster und bei Wiederverbindung die Paketversion aus `version.json` mit der des aktiven Service Workers. Weicht sie ab, erscheint der Hinweis sofort und das neue Paket wird über eine hash-basierte Skript-URL (`sw.js?v=<version>`) erzwungen installiert – unveränderliche URL, damit keine veraltete Cache-Kopie die Prüfung täuschen kann. Ist das aktive Paket bereits aktuell, wird nicht erneut registriert; dadurch entfällt eine zweite Installation desselben Pakets, deren Fehler-Cleanup beim Laden den Cache des aktiven Pakets gelöscht hätte (in wiederholten Läufen als Race beim Offline-Neustart beobachtet und behoben).
+
+Neu ist Test **A-13**: Der Test-Host liefert die erste `sw.js`-Antwort fest cached aus (vergifteter Browser-Cache). Mit einem alten Build blieb die App hängen, mit der Versionsdatei erscheint der Hinweis und das Update schließt vollständig ab, ohne im Hintergrund ein zweites Paket zu installieren. Gelaufen in Chromium wie die anderen Paketwechsel-Tests; der Mechanismus nutzt ausschließlich standardisierte Schnittstellen. Die Suite lief in Chromium und Firefox; WebKit fehlten in dieser Umgebung die Kompatibilitätsbibliotheken.
 
 ## Noch auf echten Geräten offen
 

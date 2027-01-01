@@ -9,6 +9,7 @@ const name = `${prefix}${version}`;
 const urls = new Set(files.map(([path]) => new URL(path, scope).href));
 const absolute = path => new URL(path, scope).href;
 const workerUrl = absolute('sw.js');
+const workerPath = new URL(workerUrl).pathname;
 
 async function checksum(response) {
   const bytes = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
@@ -43,6 +44,7 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('message', event => {
   if (event.data === 'activate') event.waitUntil(self.skipWaiting());
+  if (event.data === 'version') event.ports[0]?.postMessage(version);
   if (event.data === 'status') {
     event.waitUntil((async () => {
       const current = await caches.open(name);
@@ -55,7 +57,7 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || !url.href.startsWith(scope) || url.href === workerUrl) return;
+  if (request.method !== 'GET' || !url.href.startsWith(scope) || url.pathname === workerPath) return;
   if (request.mode === 'navigate') {
     if (url.pathname !== new URL(scope).pathname && url.pathname !== new URL('index.html', scope).pathname) return;
     event.respondWith(caches.open(name).then(cache => cache.match(absolute('index.html'))).then(response => response ?? fetch(request)));

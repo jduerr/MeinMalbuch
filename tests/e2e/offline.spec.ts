@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
@@ -11,8 +11,9 @@ const mimes: Record<string, string> = {
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.wav': 'audio/wav',
 };
 
-async function staticHost(path: string) {
+async function staticHost(path: string, options: { stickySw?: boolean } = {}) {
   const host = { release: resolve('dist'), disconnected: false, tamper: false, refused: 0 };
+  const sticky = new Map<string, Uint8Array>();
   const server = createServer((request, response) => {
     if (host.disconnected) {
       request.socket.destroy();
@@ -27,7 +28,14 @@ async function staticHost(path: string) {
         return;
       }
       if (!url.pathname.startsWith(path) || relative.split('/').includes('..')) throw new Error();
-      const body = readFileSync(join(host.release, relative));
+      let body: Uint8Array = readFileSync(join(host.release, relative));
+      // Optional: die erste sw.js-Antwort bleibt für immer stehen – eine veraltete
+      // Kopie im HTTP-Cache, die die eigene Update-Prüfung des Browsers täuscht.
+      if (options.stickySw && relative === 'sw.js') {
+        const key = url.pathname + url.search;
+        body = sticky.get(key) ?? body;
+        sticky.set(key, body);
+      }
       response.writeHead(200, { 'Content-Type': mimes[extname(relative)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body);
     } catch { response.writeHead(404).end(); }
   });
@@ -149,6 +157,60 @@ test('A-09/A-11: Birne per Dateipaar, beschädigtes Update, konsistenter Wechsel
     await page.getByRole('button', { name: 'Zurück' }).click();
     await page.getByRole('button', { name: /^Nachzeichnen/ }).click();
     await expect(page.getByRole('button', { name: 'Birne', exact: true })).toHaveCount(0);
+  } finally {
+    server.close();
+    rmSync(scratch, { recursive: true });
+  }
+});
+
+test('A-13: Update trotz veralteter sw.js-Kopie im HTTP-Cache über die Versionsdatei', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Paketwechsel mit lokalem Fehler-Host wird einmal in Chromium geprüft.');
+  const scratch = mkdtempSync(join(process.env.MALATELIER_TMP ?? tmpdir(), 'atelier-nudge-'));
+  const content = join(scratch, 'vorlagen');
+  const second = join(scratch, 'v2');
+  const server = await staticHost('/', { stickySw: true });
+  try {
+    cpSync('content/templates', content, { recursive: true });
+    const bootJson = join(content, 'segelboot.json');
+    writeFileSync(bootJson, readFileSync(bootJson, 'utf8').replace('"revision": 1', '"revision": 2'));
+    const bootSvg = join(content, 'segelboot.svg');
+    writeFileSync(bootSvg, readFileSync(bootSvg, 'utf8').replace('M270 114', 'M270 135'));
+    execFileSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--outDir', second], {
+      env: { ...process.env, MALATELIER_CONTENT_DIR: content }, stdio: 'pipe',
+    });
+    await page.goto(server.url);
+    await expect(page.getByText('Offline bereit', { exact: true })).toBeVisible();
+    server.host.release = second;
+    // Neustart wie die installierte App: die Browser-Prüfung bekommt die
+    // vergiftete sw.js-Kopie; nur die Versionsdatei zeigt das neue Paket.
+    await page.reload();
+    await expect(page.getByText('Ein neues Offline-Paket wartet im Elternbereich.')).toBeVisible({ timeout: 30_000 });
+    await parents(page);
+    await Promise.all([
+      page.waitForEvent('load'),
+      page.getByRole('button', { name: 'Neues Offline-Paket laden' }).click(),
+    ]);
+    await expect(page.getByText('Offline bereit', { exact: true })).toBeVisible();
+    // Das aktualisierte Paket darf nicht parallel noch einmal installiert werden.
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      return Boolean(registration?.waiting || registration?.installing);
+    })).toBe(false);
+    const expected = await page.evaluate(async () => ((await (await fetch('./version.json', { cache: 'no-store' })).json()) as { version: string }).version);
+    const installed = await page.evaluate(() => new Promise<string | null>(resolve => {
+      const channel = new MessageChannel();
+      const timer = window.setTimeout(() => resolve(null), 3000);
+      channel.port1.onmessage = event => { window.clearTimeout(timer); resolve(event.data); };
+      navigator.serviceWorker.controller?.postMessage('version', [channel.port2]);
+    }));
+    expect(installed).toBe(expected);
+    const svg = readdirSync(join(second, 'vorlagen')).find(name => name.startsWith('segelboot-') && name.endsWith('.svg')) ?? '';
+    expect(svg).not.toBe('');
+    expect(await page.evaluate(async name => {
+      const response = await fetch(`./vorlagen/${name}`);
+      return response.ok && (await response.text()).includes('M270 135');
+    }, svg)).toBe(true);
   } finally {
     server.close();
     rmSync(scratch, { recursive: true });
