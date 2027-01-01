@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="auto">
+    <path id="karosserie" d="M96 310 L96 268 Q96 256 108 256 L186 256 Q214 196 276 196 L388 196 Q446 196 470 256 L536 256 Q548 256 548 268 L548 310 Z M226 248 Q246 212 282 212 L382 212 Q430 212 448 248 Z"
+          fill="#FFFFFF" fill-rule="evenodd" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rad-links" d="M164 352 A36 36 0 1 0 236 352 A36 36 0 1 0 164 352 Z M188 352 A12 12 0 1 0 212 352 A12 12 0 1 0 188 352 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="rad-rechts" d="M412 352 A36 36 0 1 0 484 352 A36 36 0 1 0 412 352 Z M436 352 A12 12 0 1 0 460 352 A12 12 0 1 0 436 352 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="kreis-links" d="M164 352 A36 36 0 1 0 236 352 A36 36 0 1 0 164 352 Z" fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="kreis-rechts" d="M412 352 A36 36 0 1 0 484 352 A36 36 0 1 0 412 352 Z" fill="none" stroke="#293958" stroke-width="10"/>
+    <path id="fenster" d="M226 248 Q246 212 282 212 L382 212 Q430 212 448 248 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="7" stroke-linejoin="round"/>
+    <path id="naben" d="M188 352 A12 12 0 1 0 212 352 A12 12 0 1 0 188 352 Z M436 352 A12 12 0 1 0 460 352 A12 12 0 1 0 436 352 Z"
+          fill="#E8F7FF" stroke="#55B9DD" stroke-width="6"/>
+  </g>
+  <path id="strasse" d="M58 424 L582 424"
+        fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+</svg>

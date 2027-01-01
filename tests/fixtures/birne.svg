@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <path id="frucht" d="M320 163 C369 163 369 219 408 266 C475 344 439 441 320 441 C202 441 164 344 232 266 C272 219 271 163 320 163 Z"
+        fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+  <path id="blatt" d="M333 143 Q360 70 447 80 Q420 142 333 143 Z"
+        fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+  <path id="stiel" d="M319 162 Q329 119 306 88" fill="none" stroke="#915B3D" stroke-width="9" stroke-linecap="round"/>
+</svg>

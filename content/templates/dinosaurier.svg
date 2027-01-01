@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="dinosaurier">
+    <path id="koerper" d="M100 100 Q90 55 135 45 Q180 38 185 88 Q195 190 255 250 Q330 245 440 285 Q530 250 600 160 Q615 175 560 245 Q520 300 495 330 Q500 370 465 390 L285 390 Q240 385 228 330 Q205 240 165 175 Q150 140 120 135 Q95 130 100 100 Z M128 88 A9 9 0 1 0 146 88 A9 9 0 1 0 128 88 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="umriss" d="M100 100 Q90 55 135 45 Q180 38 185 88 Q195 190 255 250 Q330 245 440 285 Q530 250 600 160 Q615 175 560 245 Q520 300 495 330 Q500 370 465 390 L285 390 Q240 385 228 330 Q205 240 165 175 Q150 140 120 135 Q95 130 100 100 Z"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-links" d="M300 390 L300 450 Q300 468 320 468 Q340 468 340 450 L340 390 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="bein-rechts" d="M400 390 L400 450 Q400 468 420 468 Q440 468 440 450 L440 390 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="auge" d="M128 88 A9 9 0 1 0 146 88 A9 9 0 1 0 128 88 Z"
+          fill="none" stroke="#293958" stroke-width="6"/>
+  </g>
+  <path id="erde" d="M60 492 L580 492"
+        fill="none" stroke="#3E9B4F" stroke-width="8" stroke-linecap="round"/>
+</svg>

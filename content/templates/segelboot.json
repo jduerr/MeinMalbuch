@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "segelboot",
+  "revision": 1,
+  "title": { "de": "Segelboot" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 10,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "segel-links", "label": { "de": "Kleines Segel" } },
+    { "pathId": "segel-rechts", "label": { "de": "Großes Segel" } },
+    { "pathId": "rumpf", "label": { "de": "Bootsrumpf" } }
+  ],
+  "tracing": [
+    { "pathId": "segel-links" },
+    { "pathId": "segel-rechts" },
+    { "pathId": "rumpf" }
+  ],
+  "celebration": {
+    "preset": "rock", "targetId": "boot", "pivot": [320, 365], "durationMs": 2400, "sound": "water"
+  }
+}

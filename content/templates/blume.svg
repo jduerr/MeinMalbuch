@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="blume">
+    <path id="bluete" d="M320 72 Q352 91 353 145 Q404 129 432 154 Q424 190 373 207 Q404 251 389 286 Q352 289 320 246 Q288 289 251 286 Q236 251 267 207 Q216 190 208 154 Q236 129 287 145 Q288 91 320 72 Z M320 150 A40 40 0 1 0 320 230 A40 40 0 1 0 320 150 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="umriss" d="M320 72 Q352 91 353 145 Q404 129 432 154 Q424 190 373 207 Q404 251 389 286 Q352 289 320 246 Q288 289 251 286 Q236 251 267 207 Q216 190 208 154 Q236 129 287 145 Q288 91 320 72 Z"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="blatt" d="M316 356 Q258 344 240 398 Q298 410 316 356 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="zentrum" d="M320 150 A40 40 0 1 0 320 230 A40 40 0 1 0 320 150 Z"
+          fill="none" stroke="#293958" stroke-width="8"/>
+    <path id="stiel" d="M320 250 L320 448"
+          fill="none" stroke="#3E9B4F" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "grenzen",
+  "revision": 1,
+  "title": { "de": "Grenzen" },
+  "category": { "id": "test", "label": { "de": "Test" } },
+  "regions": [
+    { "pathId": "a", "label": { "de": "Form A mit Aussparung" } },
+    { "pathId": "b", "label": { "de": "Nachbarfläche B" } }
+  ]
+}

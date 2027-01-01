@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="schnecke">
+    <path id="gehause" d="M300 120 A130 130 0 1 0 300 380 A130 130 0 1 0 300 120 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10"/>
+    <path id="leib" d="M120 440 Q110 400 150 392 L420 380 Q470 376 480 340 Q488 306 520 306 Q552 306 556 340 Q560 372 528 380 Q560 400 556 424 Q550 448 500 448 L160 448 Q128 448 120 440 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="spirale" d="M300 250 A26 26 0 1 1 326 276 A62 62 0 1 1 262 190 A96 96 0 1 0 396 250"
+          fill="none" stroke="#55B9DD" stroke-width="8" stroke-linecap="round"/>
+    <path id="fuehler" d="M520 306 Q514 268 494 250 M534 310 Q544 272 566 258"
+          fill="none" stroke="#293958" stroke-width="8" stroke-linecap="round"/>
+    <path id="augen" d="M486 240 A10 10 0 1 0 506 240 A10 10 0 1 0 486 240 Z M560 248 A10 10 0 1 0 580 248 A10 10 0 1 0 560 248 Z"
+          fill="none" stroke="#293958" stroke-width="6"/>
+  </g>
+</svg>

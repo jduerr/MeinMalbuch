@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "fisch",
+  "revision": 1,
+  "title": { "de": "Fisch" },
+  "category": { "id": "meer", "label": { "de": "Meer" } },
+  "order": 40,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "schwanz", "label": { "de": "Schwanzflosse" } },
+    { "pathId": "flosse", "label": { "de": "Bauchflosse" } }
+  ],
+  "tracing": [
+    { "pathId": "umriss" },
+    { "pathId": "schwanz" },
+    { "pathId": "flosse" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "fisch", "pivot": [320, 370], "durationMs": 2400, "sound": "water"
+  }
+}

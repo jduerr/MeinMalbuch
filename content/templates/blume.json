@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "blume",
+  "revision": 1,
+  "title": { "de": "Blume" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 30,
+  "difficulty": 1,
+  "regions": [
+    { "pathId": "bluete", "label": { "de": "Blüte" } },
+    { "pathId": "blatt", "label": { "de": "Blatt" } }
+  ],
+  "tracing": [
+    { "pathId": "umriss" },
+    { "pathId": "blatt" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "blume", "pivot": [320, 448], "durationMs": 2400, "sound": "chime"
+  }
+}

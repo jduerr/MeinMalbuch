@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="boot">
+    <path id="mast" d="M296 72 L296 336"
+          fill="none" stroke="#293958" stroke-width="12" stroke-linecap="round"/>
+    <path id="segel-links" d="M270 114 L270 304 L96 304 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="segel-rechts" d="M322 82 Q456 154 522 304 L322 304 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="rumpf" d="M80 340 L560 340 Q520 420 450 420 L190 420 Q120 420 80 340 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <path id="wellen" d="M58 458 Q123 430 188 458 T318 458 T448 458 T578 458"
+        fill="none" stroke="#55B9DD" stroke-width="10" stroke-linecap="round"/>
+</svg>

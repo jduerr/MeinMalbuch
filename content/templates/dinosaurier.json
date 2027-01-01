@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "dinosaurier",
+  "revision": 1,
+  "title": { "de": "Dinosaurier" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 60,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "koerper", "label": { "de": "Körper" } },
+    { "pathId": "bein-links", "label": { "de": "Linkes Bein" } },
+    { "pathId": "bein-rechts", "label": { "de": "Rechtes Bein" } }
+  ],
+  "tracing": [
+    { "pathId": "umriss" },
+    { "pathId": "bein-links" },
+    { "pathId": "bein-rechts" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "dinosaurier", "pivot": [320, 468], "durationMs": 2400, "sound": "chime"
+  }
+}

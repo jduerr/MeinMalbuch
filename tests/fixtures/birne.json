@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "birne",
+  "revision": 1,
+  "title": { "de": "Birne" },
+  "category": { "id": "obst", "label": { "de": "Obst" } },
+  "regions": [
+    { "pathId": "frucht", "label": { "de": "Frucht" } },
+    { "pathId": "blatt", "label": { "de": "Blatt" } }
+  ]
+}

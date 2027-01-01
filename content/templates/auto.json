@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "auto",
+  "revision": 1,
+  "title": { "de": "Auto" },
+  "category": { "id": "verkehr", "label": { "de": "Verkehr" } },
+  "order": 20,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "karosserie", "label": { "de": "Karosserie" } },
+    { "pathId": "rad-links", "label": { "de": "Linkes Rad" } },
+    { "pathId": "rad-rechts", "label": { "de": "Rechtses Rad" } }
+  ],
+  "tracing": [
+    { "pathId": "kreis-links" },
+    { "pathId": "kreis-rechts" }
+  ],
+  "celebration": {
+    "preset": "bounce", "targetId": "auto", "pivot": [320, 300], "durationMs": 2400, "sound": "chime"
+  }
+}

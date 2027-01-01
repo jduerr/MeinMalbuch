@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <g id="fisch">
+    <path id="koerper" d="M150 260 Q150 150 300 150 Q450 150 470 260 Q450 370 300 370 Q150 370 150 260 Z M216 225 A14 14 0 1 0 244 225 A14 14 0 1 0 216 225 Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <path id="umriss" d="M150 260 Q150 150 300 150 Q450 150 470 260 Q450 370 300 370 Q150 370 150 260 Z"
+          fill="none" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="schwanz" d="M470 260 L585 185 L560 260 L585 335 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="flosse" d="M270 380 Q290 450 350 425 Q325 400 335 380 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="10" stroke-linejoin="round"/>
+    <path id="kiemen" d="M300 185 Q278 260 300 335"
+          fill="none" stroke="#55B9DD" stroke-width="8" stroke-linecap="round"/>
+    <path id="auge" d="M216 225 A14 14 0 1 0 244 225 A14 14 0 1 0 216 225 Z"
+          fill="#FFFFFF" stroke="#293958" stroke-width="6"/>
+    <path id="pupille" d="M223 226 A6 6 0 1 0 235 226 A6 6 0 1 0 223 226 Z" fill="#293958"/>
+    <path id="laecheln" d="M161 275 Q178 290 196 275" fill="none" stroke="#293958" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path id="blasen" d="M520 150 A12 12 0 1 0 544 150 A12 12 0 1 0 520 150 Z M560 100 A9 9 0 1 0 578 100 A9 9 0 1 0 560 100 Z M505 80 A7 7 0 1 0 519 80 A7 7 0 1 0 505 80 Z"
+        fill="none" stroke="#55B9DD" stroke-width="6"/>
+</svg>

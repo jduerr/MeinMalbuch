@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "revision", "title", "category", "regions"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/definitions/id" },
+    "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "title": { "$ref": "#/definitions/label" },
+    "category": {
+      "type": "object", "additionalProperties": false, "required": ["id", "label"],
+      "properties": { "id": { "$ref": "#/definitions/id" }, "label": { "$ref": "#/definitions/label" } }
+    },
+    "order": { "type": "integer", "minimum": -100000, "maximum": 100000 },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "regions": {
+      "type": "array", "minItems": 1, "maxItems": 250,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["pathId", "label"],
+        "properties": { "pathId": { "$ref": "#/definitions/svgId" }, "label": { "$ref": "#/definitions/label" } }
+      }
+    },
+    "tracing": {
+      "type": "array", "minItems": 1, "maxItems": 250,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["pathId"],
+        "properties": { "pathId": { "$ref": "#/definitions/svgId" } }
+      }
+    },
+    "celebration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["preset", "targetId", "pivot", "durationMs", "sound"],
+      "properties": {
+        "preset": { "enum": ["rock", "bounce", "sway"] },
+        "targetId": { "$ref": "#/definitions/svgId" },
+        "pivot": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 }
+        },
+        "durationMs": { "type": "integer", "minimum": 500, "maximum": 4000 },
+        "sound": { "enum": ["water", "chime"] }
+      }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "maxLength": 80, "pattern": "^[a-z][a-z0-9-]*$" },
+    "svgId": { "type": "string", "maxLength": 80, "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$" },
+    "label": {
+      "type": "object", "additionalProperties": false, "required": ["de"],
+      "properties": { "de": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S" } }
+    }
+  }
+}

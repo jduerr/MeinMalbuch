@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "schnecke",
+  "revision": 1,
+  "title": { "de": "Schnecke" },
+  "category": { "id": "natur", "label": { "de": "Natur" } },
+  "order": 50,
+  "difficulty": 2,
+  "regions": [
+    { "pathId": "gehause", "label": { "de": "Gehäuse" } },
+    { "pathId": "leib", "label": { "de": "Leib" } }
+  ],
+  "tracing": [
+    { "pathId": "gehause" },
+    { "pathId": "leib" }
+  ],
+  "celebration": {
+    "preset": "sway", "targetId": "schnecke", "pivot": [320, 448], "durationMs": 2400, "sound": "chime"
+  }
+}
